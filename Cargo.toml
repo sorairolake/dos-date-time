@@ -24,7 +24,7 @@ jiff = ["dep:jiff"]
 std = ["jiff?/std", "time/std"]
 
 [dependencies]
-jiff = { version = "1.0.0", default-features = false, optional = true }
+jiff = { version = "1.0.2", default-features = false, optional = true }
 time = { version = "0.3.55", default-features = false }
 
 [dev-dependencies]
