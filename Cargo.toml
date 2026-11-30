@@ -28,7 +28,7 @@ jiff = { version = "1.0.2", default-features = false, optional = true }
 time = { version = "0.3.55", default-features = false }
 
 [dev-dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 clap = { version = "4.6.9", features = ["derive"] }
 time = { version = "0.3.55", features = ["formatting", "macros", "parsing"] }
 
