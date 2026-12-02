@@ -50,8 +50,8 @@ impl Date {
     pub fn new(date: u16) -> Option<Self> {
         let (year, month, day) = (
             (1980 + (date >> 9)).into(),
-            u8::try_from((date >> 5) & 0x0F).unwrap().try_into().ok()?,
-            (date & 0x1F).try_into().unwrap(),
+            Month::try_from(((date >> 5) & 0x0F) as u8).ok()?,
+            (date & 0x1F) as u8,
         );
         let date = time::Date::from_calendar_date(year, month, day).ok()?;
         Self::from_date(date).ok()
