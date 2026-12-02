@@ -54,9 +54,18 @@ impl Time {
     #[must_use]
     pub fn new(time: u16) -> Option<Self> {
         let (hour, minute, second) = (
-            (time >> 11).try_into().unwrap(),
-            ((time >> 5) & 0x3F).try_into().unwrap(),
-            ((time & 0x1F) * 2).try_into().unwrap(),
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            (time >> 11) as u8,
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            ((time >> 5) & 0x3F) as u8,
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            ((time & 0x1F) * 2) as u8,
         );
         let time = time::Time::from_hms(hour, minute, second).ok()?;
         Some(Self::from_time(time))
