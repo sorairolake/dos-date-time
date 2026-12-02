@@ -49,8 +49,17 @@ impl Date {
     #[must_use]
     pub fn new(date: u16) -> Option<Self> {
         let (year, month, day) = (
+            // TODO: use `u16::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             (1980 + (date >> 9)).into(),
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             Month::try_from(((date >> 5) & 0x0F) as u8).ok()?,
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             (date & 0x1F) as u8,
         );
         let date = time::Date::from_calendar_date(year, month, day).ok()?;
