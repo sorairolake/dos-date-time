@@ -30,7 +30,6 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 pub struct Date(u16);
 
 impl Date {
-    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Date` with the given underlying [`u16`] value.
     ///
     /// Returns [`None`] if the given value is not a valid MS-DOS date.
