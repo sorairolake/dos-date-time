@@ -92,8 +92,17 @@ impl Time {
     #[must_use]
     pub fn from_time(time: time::Time) -> Self {
         let (hour, minute, second) = (
+            // TODO: use `u8::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             u16::from(time.hour()),
+            // TODO: use `u8::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             u16::from(time.minute()),
+            // TODO: use `u8::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             u16::from(time.second() / 2),
         );
         let second = second.min(29);
