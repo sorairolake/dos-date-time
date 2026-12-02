@@ -93,8 +93,14 @@ impl Date {
             2108.. => Err(DateRangeErrorKind::Overflow.into()),
             year => {
                 let (year, month, day) = (
-                    u16::try_from(year - 1980).unwrap(),
+                    // TODO: use `u16::strict_cast()` when stable.
+                    // <https://github.com/rust-lang/rust/issues/157388>
+                    (year - 1980) as u16,
+                    // TODO: use `u16::widen()` when stable.
+                    // <https://github.com/rust-lang/rust/issues/154330>
                     u16::from(u8::from(date.month())),
+                    // TODO: use `u16::widen()` when stable.
+                    // <https://github.com/rust-lang/rust/issues/154330>
                     u16::from(date.day()),
                 );
                 let date = (year << 9) | (month << 5) | day;
