@@ -366,7 +366,7 @@ mod tests {
 
     #[test]
     const fn hour_is_const_fn() {
-        const _: u8 = Date::MIN.hour();
+        const _: u8 = Time::MIN.hour();
     }
 
     #[test]
@@ -381,7 +381,7 @@ mod tests {
 
     #[test]
     const fn minute_is_const_fn() {
-        const _: u8 = Date::MIN.minute();
+        const _: u8 = Time::MIN.minute();
     }
 
     #[test]
@@ -396,7 +396,7 @@ mod tests {
 
     #[test]
     const fn second_is_const_fn() {
-        const _: u8 = Date::MIN.second();
+        const _: u8 = Time::MIN.second();
     }
 
     #[test]
