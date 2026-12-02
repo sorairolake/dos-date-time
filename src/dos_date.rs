@@ -94,14 +94,17 @@ impl Date {
             year => {
                 let (year, month, day) = (
                     // TODO: use `i32::strict_cast_unsigned()` and `u32::truncate()` when stable.
-                    // <https://github.com/rust-lang/rust/issues/154650>
-                    // <https://github.com/rust-lang/rust/issues/154330>
+                    //
+                    // - <https://github.com/rust-lang/rust/issues/154650>
+                    // - <https://github.com/rust-lang/rust/issues/154330>
                     (year - 1980) as u16,
                     // TODO: use `u8::widen()` when stable.
-                    // <https://github.com/rust-lang/rust/issues/154330>
+                    //
+                    // - <https://github.com/rust-lang/rust/issues/154330>
                     u16::from(u8::from(date.month())),
                     // TODO: use `u8::widen()` when stable.
-                    // <https://github.com/rust-lang/rust/issues/154330>
+                    //
+                    // - <https://github.com/rust-lang/rust/issues/154330>
                     u16::from(date.day()),
                 );
                 let date = (year << 9) | (month << 5) | day;
@@ -162,7 +165,8 @@ impl Date {
     #[must_use]
     pub fn month(self) -> Month {
         // TODO: use `u16::truncate()` when stable.
-        // <https://github.com/rust-lang/rust/issues/154330>
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
         Month::try_from(((self.to_raw() >> 5) & 0x0F) as u8).unwrap()
     }
 
@@ -179,7 +183,8 @@ impl Date {
     #[must_use]
     pub const fn day(self) -> u8 {
         // TODO: use `u16::truncate()` when stable.
-        // <https://github.com/rust-lang/rust/issues/154330>
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
         (self.to_raw() & 0x1F) as u8
     }
 }
