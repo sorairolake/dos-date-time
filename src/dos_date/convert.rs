@@ -104,7 +104,6 @@ impl From<Date> for time::Date {
 }
 
 #[cfg(feature = "jiff")]
-#[expect(clippy::fallible_impl_from)]
 impl From<Date> for civil::Date {
     /// Converts a `Date` to a [`civil::Date`].
     ///
