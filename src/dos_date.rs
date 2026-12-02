@@ -160,7 +160,6 @@ impl Date {
             .unwrap()
     }
 
-    // #[expect(clippy::missing_panics_doc)]
     /// Gets the day of this `Date`.
     ///
     /// # Examples
