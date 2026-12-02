@@ -137,7 +137,10 @@ impl Time {
     /// ```
     #[must_use]
     pub fn hour(self) -> u8 {
-        (self.to_raw() >> 11).try_into().unwrap()
+        // TODO: use `u16::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        (self.to_raw() >> 11) as u8
     }
 
     #[expect(clippy::missing_panics_doc)]
@@ -153,7 +156,10 @@ impl Time {
     /// ```
     #[must_use]
     pub fn minute(self) -> u8 {
-        ((self.to_raw() >> 5) & 0x3F).try_into().unwrap()
+        // TODO: use `u16::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        ((self.to_raw() >> 5) & 0x3F) as u8
     }
 
     #[expect(clippy::missing_panics_doc)]
@@ -169,7 +175,10 @@ impl Time {
     /// ```
     #[must_use]
     pub fn second(self) -> u8 {
-        ((self.to_raw() & 0x1F) * 2).try_into().unwrap()
+        // TODO: use `u16::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        ((self.to_raw() & 0x1F) * 2) as u8
     }
 }
 
