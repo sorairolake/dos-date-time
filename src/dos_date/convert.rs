@@ -6,6 +6,7 @@
 
 #[cfg(feature = "jiff")]
 use jiff::civil;
+use time::Month;
 
 use super::Date;
 use crate::error::DateRangeError;
@@ -69,8 +70,8 @@ impl TryFrom<civil::Date> for Date {
     fn try_from(date: civil::Date) -> Result<Self, Self::Error> {
         let (year, month, day) = (
             date.year().into(),
-            u8::try_from(date.month()).unwrap().try_into().unwrap(),
-            date.day().try_into().unwrap(),
+            Month::try_from(date.month().cast_unsigned()).unwrap(),
+            date.day().cast_unsigned(),
         );
         let date = time::Date::from_calendar_date(year, month, day).unwrap();
         Self::from_date(date)
@@ -116,9 +117,9 @@ impl From<Date> for civil::Date {
     /// ```
     fn from(date: Date) -> Self {
         let (year, month, day) = (
-            date.year().try_into().unwrap(),
-            u8::from(date.month()).try_into().unwrap(),
-            date.day().try_into().unwrap(),
+            date.year().cast_signed(),
+            u8::from(date.month()).cast_signed(),
+            date.day().cast_signed(),
         );
         civil::date(year, month, day)
     }
