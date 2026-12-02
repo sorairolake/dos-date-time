@@ -160,7 +160,7 @@ impl Date {
             .unwrap()
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    // #[expect(clippy::missing_panics_doc)]
     /// Gets the day of this `Date`.
     ///
     /// # Examples
@@ -172,7 +172,7 @@ impl Date {
     /// assert_eq!(Date::MAX.day(), 31);
     /// ```
     #[must_use]
-    pub fn day(self) -> u8 {
+    pub const fn day(self) -> u8 {
         // TODO: use `u16::truncate()` when stable.
         // <https://github.com/rust-lang/rust/issues/154330>
         (self.to_raw() & 0x1F) as u8
@@ -401,6 +401,11 @@ mod tests {
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(Date::new(0b0100_1101_0111_0001).unwrap().day(), 17);
         assert_eq!(Date::MAX.day(), 31);
+    }
+
+    #[test]
+    const fn day_is_const_fn() {
+        const _: u8 = Date::MIN.day();
     }
 
     #[test]
