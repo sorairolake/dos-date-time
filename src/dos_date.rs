@@ -55,7 +55,7 @@ impl Date {
             // TODO: use `u16::truncate()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154330>
-            Month::try_from(((date >> 5) & 0x0F) as u8).ok()?,
+            (((date >> 5) & 0x0F) as u8).try_into().ok()?,
             // TODO: use `u16::truncate()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154330>
