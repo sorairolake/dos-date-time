@@ -67,7 +67,7 @@ impl Date {
         Self(date)
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
     /// Creates a new `Date` with the given [`time::Date`].
     ///
     /// # Errors
