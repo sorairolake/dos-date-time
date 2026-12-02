@@ -35,7 +35,7 @@ mod fmt;
 pub struct Time(u16);
 
 impl Time {
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Creates a new `Time` with the given underlying [`u16`] value.
     ///
     /// Returns [`None`] if the given value is not a valid MS-DOS time.
@@ -54,9 +54,18 @@ impl Time {
     #[must_use]
     pub fn new(time: u16) -> Option<Self> {
         let (hour, minute, second) = (
-            (time >> 11).try_into().unwrap(),
-            ((time >> 5) & 0x3F).try_into().unwrap(),
-            ((time & 0x1F) * 2).try_into().unwrap(),
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            (time >> 11) as u8,
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            ((time >> 5) & 0x3F) as u8,
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            ((time & 0x1F) * 2) as u8,
         );
         let time = time::Time::from_hms(hour, minute, second).ok()?;
         Some(Self::from_time(time))
@@ -92,8 +101,17 @@ impl Time {
     #[must_use]
     pub fn from_time(time: time::Time) -> Self {
         let (hour, minute, second) = (
+            // TODO: use `u8::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             u16::from(time.hour()),
+            // TODO: use `u8::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             u16::from(time.minute()),
+            // TODO: use `u8::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             u16::from(time.second() / 2),
         );
         let second = second.min(29);
@@ -124,7 +142,6 @@ impl Time {
         self.0
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Gets the hour of this `Time`.
     ///
     /// # Examples
@@ -136,11 +153,13 @@ impl Time {
     /// assert_eq!(Time::MAX.hour(), 23);
     /// ```
     #[must_use]
-    pub fn hour(self) -> u8 {
-        (self.to_raw() >> 11).try_into().unwrap()
+    pub const fn hour(self) -> u8 {
+        // TODO: use `u16::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        (self.to_raw() >> 11) as u8
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Gets the minute of this `Time`.
     ///
     /// # Examples
@@ -152,11 +171,14 @@ impl Time {
     /// assert_eq!(Time::MAX.minute(), 59);
     /// ```
     #[must_use]
-    pub fn minute(self) -> u8 {
-        ((self.to_raw() >> 5) & 0x3F).try_into().unwrap()
+    pub const fn minute(self) -> u8 {
+        // TODO: use `u16::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        ((self.to_raw() >> 5) & 0x3F) as u8
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Gets the second of this `Time`.
     ///
     /// # Examples
@@ -168,8 +190,11 @@ impl Time {
     /// assert_eq!(Time::MAX.second(), 58);
     /// ```
     #[must_use]
-    pub fn second(self) -> u8 {
-        ((self.to_raw() & 0x1F) * 2).try_into().unwrap()
+    pub const fn second(self) -> u8 {
+        // TODO: use `u16::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        ((self.to_raw() & 0x1F) * 2) as u8
     }
 }
 
@@ -340,6 +365,11 @@ mod tests {
     }
 
     #[test]
+    const fn hour_is_const_fn() {
+        const _: u8 = Time::MIN.hour();
+    }
+
+    #[test]
     fn minute() {
         assert_eq!(Time::MIN.minute(), u8::MIN);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
@@ -350,6 +380,11 @@ mod tests {
     }
 
     #[test]
+    const fn minute_is_const_fn() {
+        const _: u8 = Time::MIN.minute();
+    }
+
+    #[test]
     fn second() {
         assert_eq!(Time::MIN.second(), u8::MIN);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
@@ -357,6 +392,11 @@ mod tests {
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(Time::new(0b0101_0100_1100_1111).unwrap().second(), 30);
         assert_eq!(Time::MAX.second(), 58);
+    }
+
+    #[test]
+    const fn second_is_const_fn() {
+        const _: u8 = Time::MIN.second();
     }
 
     #[test]

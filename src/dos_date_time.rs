@@ -182,7 +182,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.day(), 31);
     /// ```
     #[must_use]
-    pub fn day(self) -> u8 {
+    pub const fn day(self) -> u8 {
         self.date().day()
     }
 
@@ -197,7 +197,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.hour(), 23);
     /// ```
     #[must_use]
-    pub fn hour(self) -> u8 {
+    pub const fn hour(self) -> u8 {
         self.time().hour()
     }
 
@@ -212,7 +212,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.minute(), 59);
     /// ```
     #[must_use]
-    pub fn minute(self) -> u8 {
+    pub const fn minute(self) -> u8 {
         self.time().minute()
     }
 
@@ -227,7 +227,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.second(), 58);
     /// ```
     #[must_use]
-    pub fn second(self) -> u8 {
+    pub const fn second(self) -> u8 {
         self.time().second()
     }
 }
@@ -585,6 +585,11 @@ mod tests {
     }
 
     #[test]
+    const fn day_is_const_fn() {
+        const _: u8 = DateTime::MIN.day();
+    }
+
+    #[test]
     fn hour() {
         assert_eq!(DateTime::MIN.hour(), u8::MIN);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
@@ -606,6 +611,11 @@ mod tests {
             10
         );
         assert_eq!(DateTime::MAX.hour(), 23);
+    }
+
+    #[test]
+    const fn hour_is_const_fn() {
+        const _: u8 = DateTime::MIN.hour();
     }
 
     #[test]
@@ -633,6 +643,11 @@ mod tests {
     }
 
     #[test]
+    const fn minute_is_const_fn() {
+        const _: u8 = DateTime::MIN.minute();
+    }
+
+    #[test]
     fn second() {
         assert_eq!(DateTime::MIN.second(), u8::MIN);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
@@ -654,6 +669,11 @@ mod tests {
             30
         );
         assert_eq!(DateTime::MAX.second(), 58);
+    }
+
+    #[test]
+    const fn second_is_const_fn() {
+        const _: u8 = DateTime::MIN.second();
     }
 
     #[test]

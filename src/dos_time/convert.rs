@@ -60,9 +60,18 @@ impl From<civil::Time> for Time {
     /// ```
     fn from(time: civil::Time) -> Self {
         let (hour, minute, second) = (
-            time.hour().try_into().unwrap(),
-            time.minute().try_into().unwrap(),
-            time.second().try_into().unwrap(),
+            // TODO: use `i8::strict_cast_unsigned()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
+            time.hour().cast_unsigned(),
+            // TODO: use `i8::strict_cast_unsigned()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
+            time.minute().cast_unsigned(),
+            // TODO: use `i8::strict_cast_unsigned()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
+            time.second().cast_unsigned(),
         );
         let time = time::Time::from_hms(hour, minute, second).unwrap();
         Self::from_time(time)
@@ -94,7 +103,6 @@ impl From<Time> for time::Time {
 }
 
 #[cfg(feature = "jiff")]
-#[expect(clippy::fallible_impl_from)]
 impl From<Time> for civil::Time {
     /// Converts a `Time` to a [`civil::Time`].
     ///
@@ -108,9 +116,18 @@ impl From<Time> for civil::Time {
     /// ```
     fn from(time: Time) -> Self {
         let (hour, minute, second) = (
-            time.hour().try_into().unwrap(),
-            time.minute().try_into().unwrap(),
-            time.second().try_into().unwrap(),
+            // TODO: use `u8::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
+            time.hour().cast_signed(),
+            // TODO: use `u8::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
+            time.minute().cast_signed(),
+            // TODO: use `u8::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
+            time.second().cast_signed(),
         );
         civil::time(hour, minute, second, i32::default())
     }

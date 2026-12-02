@@ -30,7 +30,6 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 pub struct Date(u16);
 
 impl Date {
-    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Date` with the given underlying [`u16`] value.
     ///
     /// Returns [`None`] if the given value is not a valid MS-DOS date.
@@ -49,9 +48,18 @@ impl Date {
     #[must_use]
     pub fn new(date: u16) -> Option<Self> {
         let (year, month, day) = (
+            // TODO: use `u16::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             (1980 + (date >> 9)).into(),
-            u8::try_from((date >> 5) & 0x0F).unwrap().try_into().ok()?,
-            (date & 0x1F).try_into().unwrap(),
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            (((date >> 5) & 0x0F) as u8).try_into().ok()?,
+            // TODO: use `u16::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            (date & 0x1F) as u8,
         );
         let date = time::Date::from_calendar_date(year, month, day).ok()?;
         Self::from_date(date).ok()
@@ -67,7 +75,7 @@ impl Date {
         Self(date)
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
     /// Creates a new `Date` with the given [`time::Date`].
     ///
     /// # Errors
@@ -93,8 +101,19 @@ impl Date {
             2108.. => Err(DateRangeErrorKind::Overflow.into()),
             year => {
                 let (year, month, day) = (
-                    u16::try_from(year - 1980).unwrap(),
+                    // TODO: use `i32::strict_cast_unsigned()` and
+                    // `u32::truncate()` when stable.
+                    //
+                    // - <https://github.com/rust-lang/rust/issues/154650>
+                    // - <https://github.com/rust-lang/rust/issues/154330>
+                    (year - 1980) as u16,
+                    // TODO: use `u8::widen()` when stable.
+                    //
+                    // - <https://github.com/rust-lang/rust/issues/154330>
                     u16::from(u8::from(date.month())),
+                    // TODO: use `u8::widen()` when stable.
+                    //
+                    // - <https://github.com/rust-lang/rust/issues/154330>
                     u16::from(date.day()),
                 );
                 let date = (year << 9) | (month << 5) | day;
@@ -154,13 +173,12 @@ impl Date {
     /// ```
     #[must_use]
     pub fn month(self) -> Month {
-        u8::try_from((self.to_raw() >> 5) & 0x0F)
-            .unwrap()
-            .try_into()
-            .unwrap()
+        // TODO: use `u16::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        Month::try_from(((self.to_raw() >> 5) & 0x0F) as u8).unwrap()
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Gets the day of this `Date`.
     ///
     /// # Examples
@@ -172,8 +190,11 @@ impl Date {
     /// assert_eq!(Date::MAX.day(), 31);
     /// ```
     #[must_use]
-    pub fn day(self) -> u8 {
-        (self.to_raw() & 0x1F).try_into().unwrap()
+    pub const fn day(self) -> u8 {
+        // TODO: use `u16::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        (self.to_raw() & 0x1F) as u8
     }
 }
 
@@ -399,6 +420,11 @@ mod tests {
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(Date::new(0b0100_1101_0111_0001).unwrap().day(), 17);
         assert_eq!(Date::MAX.day(), 31);
+    }
+
+    #[test]
+    const fn day_is_const_fn() {
+        const _: u8 = Date::MIN.day();
     }
 
     #[test]
