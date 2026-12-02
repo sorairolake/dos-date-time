@@ -35,7 +35,7 @@ mod fmt;
 pub struct Time(u16);
 
 impl Time {
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Creates a new `Time` with the given underlying [`u16`] value.
     ///
     /// Returns [`None`] if the given value is not a valid MS-DOS time.
