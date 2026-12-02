@@ -182,7 +182,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.day(), 31);
     /// ```
     #[must_use]
-    pub fn day(self) -> u8 {
+    pub const fn day(self) -> u8 {
         self.date().day()
     }
 
@@ -582,6 +582,11 @@ mod tests {
             17
         );
         assert_eq!(DateTime::MAX.day(), 31);
+    }
+
+    #[test]
+    const fn day_is_const_fn() {
+        const _: u8 = DateTime::MIN.day();
     }
 
     #[test]
