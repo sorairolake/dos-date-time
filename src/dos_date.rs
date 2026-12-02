@@ -173,7 +173,9 @@ impl Date {
     /// ```
     #[must_use]
     pub fn day(self) -> u8 {
-        (self.to_raw() & 0x1F).try_into().unwrap()
+        // TODO: use `u16::truncate()` when stable.
+        // <https://github.com/rust-lang/rust/issues/154330>
+        (self.to_raw() & 0x1F) as u8
     }
 }
 
