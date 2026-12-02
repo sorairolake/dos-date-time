@@ -60,8 +60,17 @@ impl From<civil::Time> for Time {
     /// ```
     fn from(time: civil::Time) -> Self {
         let (hour, minute, second) = (
+            // TODO: use `i8::strict_cast_unsigned()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             time.hour().cast_unsigned(),
+            // TODO: use `i8::strict_cast_unsigned()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             time.minute().cast_unsigned(),
+            // TODO: use `i8::strict_cast_unsigned()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             time.second().cast_unsigned(),
         );
         let time = time::Time::from_hms(hour, minute, second).unwrap();
@@ -107,8 +116,17 @@ impl From<Time> for civil::Time {
     /// ```
     fn from(time: Time) -> Self {
         let (hour, minute, second) = (
+            // TODO: use `u8::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             time.hour().cast_signed(),
+            // TODO: use `u8::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             time.minute().cast_signed(),
+            // TODO: use `u8::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             time.second().cast_signed(),
         );
         civil::time(hour, minute, second, i32::default())
