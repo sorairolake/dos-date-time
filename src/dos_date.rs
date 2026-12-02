@@ -154,10 +154,9 @@ impl Date {
     /// ```
     #[must_use]
     pub fn month(self) -> Month {
-        u8::try_from((self.to_raw() >> 5) & 0x0F)
-            .unwrap()
-            .try_into()
-            .unwrap()
+        // TODO: use `u16::truncate()` when stable.
+        // <https://github.com/rust-lang/rust/issues/154330>
+        Month::try_from(((self.to_raw() >> 5) & 0x0F) as u8).unwrap()
     }
 
     /// Gets the day of this `Date`.
