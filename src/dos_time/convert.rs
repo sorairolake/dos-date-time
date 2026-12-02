@@ -60,9 +60,9 @@ impl From<civil::Time> for Time {
     /// ```
     fn from(time: civil::Time) -> Self {
         let (hour, minute, second) = (
-            time.hour().try_into().unwrap(),
-            time.minute().try_into().unwrap(),
-            time.second().try_into().unwrap(),
+            time.hour().cast_unsigned(),
+            time.minute().cast_unsigned(),
+            time.second().cast_unsigned(),
         );
         let time = time::Time::from_hms(hour, minute, second).unwrap();
         Self::from_time(time)
@@ -108,9 +108,9 @@ impl From<Time> for civil::Time {
     /// ```
     fn from(time: Time) -> Self {
         let (hour, minute, second) = (
-            time.hour().try_into().unwrap(),
-            time.minute().try_into().unwrap(),
-            time.second().try_into().unwrap(),
+            time.hour().cast_signed(),
+            time.minute().cast_signed(),
+            time.second().cast_signed(),
         );
         civil::time(hour, minute, second, i32::default())
     }
