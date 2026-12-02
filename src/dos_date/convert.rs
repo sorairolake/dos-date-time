@@ -6,6 +6,7 @@
 
 #[cfg(feature = "jiff")]
 use jiff::civil;
+#[cfg(feature = "jiff")]
 use time::Month;
 
 use super::Date;
