@@ -68,8 +68,17 @@ impl TryFrom<civil::Date> for Date {
     /// ```
     fn try_from(date: civil::Date) -> Result<Self, Self::Error> {
         let (year, month, day) = (
+            // TODO: use `i16::widen()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
             date.year().into(),
+            // TODO: use `i8::strict_cast_unsigned()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             date.month().cast_unsigned().try_into().unwrap(),
+            // TODO: use `i8::strict_cast_unsigned()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             date.day().cast_unsigned(),
         );
         let date = time::Date::from_calendar_date(year, month, day).unwrap();
@@ -115,8 +124,17 @@ impl From<Date> for civil::Date {
     /// ```
     fn from(date: Date) -> Self {
         let (year, month, day) = (
+            // TODO: use `u16::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             date.year().cast_signed(),
+            // TODO: use `u8::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             u8::from(date.month()).cast_signed(),
+            // TODO: use `u8::strict_cast_signed()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154650>
             date.day().cast_signed(),
         );
         civil::date(year, month, day)
