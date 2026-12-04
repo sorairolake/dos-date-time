@@ -114,7 +114,7 @@ impl Time {
             // - <https://github.com/rust-lang/rust/issues/154330>
             (time.second() / 2) as u16,
         );
-        let second = second.min(29);
+        debug_assert!(second < 30);
         let time = (hour << 11) | (minute << 5) | second;
         // SAFETY: `time` is a valid as the MS-DOS time.
         unsafe { Self::new_unchecked(time) }
