@@ -101,11 +101,9 @@ impl Date {
             2108.. => Err(DateRangeErrorKind::Overflow.into()),
             year => {
                 let (year, month, day) = (
-                    // TODO: use `i32::strict_cast_unsigned()` and
-                    // `u32::truncate()` when stable.
+                    // TODO: use `i32::strict_cast()` when stable.
                     //
-                    // - <https://github.com/rust-lang/rust/issues/154650>
-                    // - <https://github.com/rust-lang/rust/issues/154330>
+                    // - <https://github.com/rust-lang/rust/issues/157388>
                     (year - 1980) as u16,
                     // TODO: use `u8::widen()` when stable.
                     //
