@@ -99,20 +99,20 @@ impl Time {
     /// assert_eq!(Time::from_time(time!(23:59:58)), Time::MAX);
     /// ```
     #[must_use]
-    pub fn from_time(time: time::Time) -> Self {
+    pub const fn from_time(time: time::Time) -> Self {
         let (hour, minute, second) = (
             // TODO: use `u8::widen()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154330>
-            u16::from(time.hour()),
+            time.hour() as u16,
             // TODO: use `u8::widen()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154330>
-            u16::from(time.minute()),
+            time.minute() as u16,
             // TODO: use `u8::widen()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154330>
-            u16::from(time.second() / 2),
+            (time.second() / 2) as u16,
         );
         let second = second.min(29);
         let time = (hour << 11) | (minute << 5) | second;
@@ -311,6 +311,11 @@ mod tests {
         );
         assert_eq!(Time::from_time(time!(23:59:58)), Time::MAX);
         assert_eq!(Time::from_time(time!(23:59:59)), Time::MAX);
+    }
+
+    #[test]
+    const fn from_time_is_const_fn() {
+        const _: Time = Time::from_time(time::Time::MIDNIGHT);
     }
 
     #[test]
