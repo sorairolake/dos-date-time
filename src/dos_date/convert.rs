@@ -131,7 +131,7 @@ impl From<Date> for civil::Date {
             // TODO: use `u8::strict_cast_signed()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154650>
-            date.month().into().cast_signed(),
+            u8::from(date.month()).cast_signed(),
             // TODO: use `u8::strict_cast_signed()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154650>
