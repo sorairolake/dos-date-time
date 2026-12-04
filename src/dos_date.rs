@@ -108,11 +108,11 @@ impl Date {
                     // TODO: use `u8::widen()` when stable.
                     //
                     // - <https://github.com/rust-lang/rust/issues/154330>
-                    u8::from(date.month()).into(),
+                    u16::from(u8::from(date.month())),
                     // TODO: use `u8::widen()` when stable.
                     //
                     // - <https://github.com/rust-lang/rust/issues/154330>
-                    date.day().into(),
+                    u16::from(date.day()),
                 );
                 let date = (year << 9) | (month << 5) | day;
                 // SAFETY: `date` is a valid as the MS-DOS date.
