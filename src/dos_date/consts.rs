@@ -5,6 +5,7 @@
 //! Constants for [`Date`].
 
 use core::num::NonZero;
+
 use super::Date;
 
 impl Date {
