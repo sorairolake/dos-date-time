@@ -67,7 +67,6 @@ impl Date {
         Self::from_date(date).ok()
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Date` with the given underlying [`u16`] value.
     ///
     /// # Safety
