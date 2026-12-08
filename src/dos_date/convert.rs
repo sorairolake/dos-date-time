@@ -4,9 +4,11 @@
 
 //! Implementations of conversions between [`Date`] and other types.
 
+use core::num::NonZero;
+
 #[cfg(feature = "jiff")]
 use jiff::civil;
-use core::num::NonZero;
+
 use super::Date;
 use crate::error::DateRangeError;
 
