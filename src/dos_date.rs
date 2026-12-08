@@ -78,7 +78,11 @@ impl Date {
         Self(date)
     }
 
-    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        clippy::missing_panics_doc
+    )]
     /// Creates a new `Date` with the given [`time::Date`].
     ///
     /// # Errors
@@ -147,6 +151,7 @@ impl Date {
         self.0
     }
 
+    #[expect(clippy::missing_panics_doc)]
     /// Gets the year of this `Date`.
     ///
     /// # Examples
@@ -178,9 +183,12 @@ impl Date {
         // TODO: use `u16::truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        (((self.to_raw().get() >> 5) & 0x0F) as u8).try_into().unwrap()
+        (((self.to_raw().get() >> 5) & 0x0F) as u8)
+            .try_into()
+            .unwrap()
     }
 
+    #[expect(clippy::missing_panics_doc)]
     /// Gets the day of this `Date`.
     ///
     /// # Examples
