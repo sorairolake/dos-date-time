@@ -6,7 +6,7 @@
 
 #[cfg(feature = "jiff")]
 use jiff::civil;
-
+use core::num::NonZero;
 use super::Date;
 use crate::error::DateRangeError;
 
@@ -86,7 +86,7 @@ impl TryFrom<civil::Date> for Date {
     }
 }
 
-impl From<Date> for u16 {
+impl From<Date> for NonZero<u16> {
     fn from(date: Date) -> Self {
         date.to_raw()
     }
