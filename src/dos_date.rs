@@ -298,6 +298,12 @@ mod tests {
     }
 
     #[test]
+    #[should_panic]
+    fn new_unchecked_with_zero() {
+        let _ = unsafe { Date::new_unchecked(u16::MIN) };
+    }
+
+    #[test]
     const fn new_unchecked_is_const_fn() {
         const _: Date = unsafe { Date::new_unchecked(0b0000_0000_0010_0001) };
     }
