@@ -129,7 +129,7 @@ impl From<Date> for civil::Date {
             // TODO: use `u16::strict_cast_signed()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154650>
-            date.year().cast_signed(),
+            date.year().get().cast_signed(),
             // TODO: use `u8::strict_cast_signed()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154650>
@@ -137,7 +137,7 @@ impl From<Date> for civil::Date {
             // TODO: use `u8::strict_cast_signed()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154650>
-            date.day().cast_signed(),
+            date.day().get().cast_signed(),
         );
         civil::date(year, month, day)
     }
