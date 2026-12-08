@@ -11,6 +11,8 @@ mod consts;
 mod convert;
 mod fmt;
 
+use core::num::NonZero;
+
 use time::Month;
 
 use crate::error::{DateRangeError, DateRangeErrorKind};
@@ -27,7 +29,7 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 /// [Kaitai Struct]: https://kaitai.io/
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[repr(transparent)]
-pub struct Date(u16);
+pub struct Date(NonZero<u16>);
 
 impl Date {
     /// Creates a new `Date` with the given underlying [`u16`] value.
@@ -65,6 +67,7 @@ impl Date {
         Self::from_date(date).ok()
     }
 
+    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Date` with the given underlying [`u16`] value.
     ///
     /// # Safety
@@ -72,6 +75,7 @@ impl Date {
     /// The given value must be a valid MS-DOS date.
     #[must_use]
     pub const unsafe fn new_unchecked(date: u16) -> Self {
+        let date = NonZero::new(date).unwrap();
         Self(date)
     }
 
@@ -140,7 +144,7 @@ impl Date {
     /// ```
     #[must_use]
     pub const fn to_raw(self) -> u16 {
-        self.0
+        self.0.get()
     }
 
     /// Gets the year of this `Date`.
@@ -227,11 +231,13 @@ mod tests {
     #[test]
     fn size_of() {
         assert_eq!(mem::size_of::<Date>(), mem::size_of::<u16>());
+        assert_eq!(mem::size_of::<Option<Date>>(), mem::size_of::<u16>());
     }
 
     #[test]
     fn align_of() {
         assert_eq!(mem::align_of::<Date>(), mem::align_of::<u16>());
+        assert_eq!(mem::align_of::<Option<Date>>(), mem::align_of::<u16>());
     }
 
     #[test]
@@ -291,6 +297,12 @@ mod tests {
             unsafe { Date::new_unchecked(0b1111_1111_1001_1111) },
             Date::MAX
         );
+    }
+
+    #[test]
+    #[should_panic]
+    fn new_unchecked_with_zero() {
+        let _ = unsafe { Date::new_unchecked(u16::MIN) };
     }
 
     #[test]
