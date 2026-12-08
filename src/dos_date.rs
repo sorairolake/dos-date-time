@@ -11,8 +11,8 @@ mod consts;
 mod convert;
 mod fmt;
 
+use core::num::NonZero;
 use time::Month;
-
 use crate::error::{DateRangeError, DateRangeErrorKind};
 
 /// `Date` is a type that represents the [MS-DOS date].
@@ -27,7 +27,7 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 /// [Kaitai Struct]: https://kaitai.io/
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[repr(transparent)]
-pub struct Date(u16);
+pub struct Date(NonZero<u16>);
 
 impl Date {
     /// Creates a new `Date` with the given underlying [`u16`] value.
