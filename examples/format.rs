@@ -4,6 +4,8 @@
 
 //! An example of printing MS-DOS date and time in a human-readable format.
 
+use core::num::NonZero;
+
 use anyhow::Context;
 use clap::Parser;
 use dos_date_time::{Date, DateTime, Time};
@@ -12,7 +14,7 @@ use dos_date_time::{Date, DateTime, Time};
 #[command(version, about)]
 struct Opt {
     /// MS-DOS date to print.
-    date: u16,
+    date: NonZero<u16>,
 
     /// MS-DOS time to print.
     time: u16,
