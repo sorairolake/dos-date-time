@@ -231,11 +231,13 @@ mod tests {
     #[test]
     fn size_of() {
         assert_eq!(mem::size_of::<Date>(), mem::size_of::<u16>());
+        assert_eq!(mem::size_of::<Option<Date>>(), mem::size_of::<u16>());
     }
 
     #[test]
     fn align_of() {
         assert_eq!(mem::align_of::<Date>(), mem::align_of::<u16>());
+        assert_eq!(mem::align_of::<Option<Date>>(), mem::align_of::<u16>());
     }
 
     #[test]
