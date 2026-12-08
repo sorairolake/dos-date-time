@@ -107,7 +107,7 @@ impl From<Date> for time::Date {
     /// assert_eq!(time::Date::from(Date::MAX), date!(2107-12-31));
     /// ```
     fn from(date: Date) -> Self {
-        let (year, month, day) = (date.year().into(), date.month(), date.day());
+        let (year, month, day) = (date.year().get().into(), date.month(), date.day().get());
         Self::from_calendar_date(year, month, day).unwrap()
     }
 }
