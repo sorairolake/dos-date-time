@@ -49,6 +49,7 @@ impl Date {
     /// ```
     #[must_use]
     pub fn new(date: NonZero<u16>) -> Option<Self> {
+        let date = date.get();
         let (year, month, day) = (
             // TODO: use `u16::widen()` when stable.
             //
@@ -157,7 +158,7 @@ impl Date {
     /// ```
     #[must_use]
     pub const fn year(self) -> NonZero<u16> {
-        1980 + (self.to_raw() >> 9)
+        NonZero::new(1980 + (self.to_raw().get() >> 9)).unwrap()
     }
 
     #[expect(clippy::missing_panics_doc)]
@@ -194,7 +195,7 @@ impl Date {
         // TODO: use `u16::truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        (self.to_raw() & 0x1F) as u8
+        NonZero::new((self.to_raw().get() & 0x1F) as u8).unwrap()
     }
 }
 
