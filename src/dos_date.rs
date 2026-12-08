@@ -11,8 +11,10 @@ mod consts;
 mod convert;
 mod fmt;
 
-use time::Month;
 use core::num::NonZero;
+
+use time::Month;
+
 use crate::error::{DateRangeError, DateRangeErrorKind};
 
 /// `Date` is a type that represents the [MS-DOS date].
