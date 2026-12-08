@@ -32,7 +32,7 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 pub struct Date(NonZero<u16>);
 
 impl Date {
-    /// Creates a new `Date` with the given underlying [`u16`] value.
+    /// Creates a new `Date` with the given underlying [`NonZero<u16>`] value.
     ///
     /// Returns [`None`] if the given value is not a valid MS-DOS date.
     ///
@@ -67,7 +67,7 @@ impl Date {
         Self::from_date(date).ok()
     }
 
-    /// Creates a new `Date` with the given underlying [`u16`] value.
+    /// Creates a new `Date` with the given underlying [`NonZero<u16>`] value.
     ///
     /// # Safety
     ///
@@ -130,7 +130,7 @@ impl Date {
         Self::new(self.to_raw()).is_some()
     }
 
-    /// Returns this `Date` as the underlying [`u16`] value.
+    /// Returns this `Date` as the underlying [`NonZero<u16>`] value.
     ///
     /// # Examples
     ///
