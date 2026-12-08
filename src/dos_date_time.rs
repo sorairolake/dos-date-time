@@ -11,6 +11,8 @@ mod consts;
 mod convert;
 mod fmt;
 
+use core::num::NonZero;
+
 use time::Month;
 
 use crate::{Date, Time, error::DateTimeRangeError};
@@ -152,7 +154,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.year(), 2107);
     /// ```
     #[must_use]
-    pub const fn year(self) -> u16 {
+    pub const fn year(self) -> NonZero<u16> {
         self.date().year()
     }
 
@@ -182,7 +184,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.day(), 31);
     /// ```
     #[must_use]
-    pub const fn day(self) -> u8 {
+    pub const fn day(self) -> NonZero<u8> {
         self.date().day()
     }
 
