@@ -74,6 +74,7 @@ impl Date {
     /// The given value must be a valid MS-DOS date.
     #[must_use]
     pub const unsafe fn new_unchecked(date: u16) -> Self {
+        // SAFETY: the given MS-DOS time is valid as the largest MS-DOS time.
         let date = unsafe { NonZero::new_unchecked(date) };
         Self(date)
     }
