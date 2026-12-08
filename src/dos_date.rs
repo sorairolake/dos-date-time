@@ -75,7 +75,7 @@ impl Date {
     /// The given value must be a valid MS-DOS date.
     #[must_use]
     pub const unsafe fn new_unchecked(date: u16) -> Self {
-        let date = NonZero::new(date).unwrap();
+        let date = unsafe { NonZero::new_unchecked(date) };
         Self(date)
     }
 
@@ -297,12 +297,6 @@ mod tests {
             unsafe { Date::new_unchecked(0b1111_1111_1001_1111) },
             Date::MAX
         );
-    }
-
-    #[test]
-    #[should_panic]
-    fn new_unchecked_with_zero() {
-        let _ = unsafe { Date::new_unchecked(u16::MIN) };
     }
 
     #[test]
