@@ -74,6 +74,7 @@ impl Date {
     /// The given value must be a valid MS-DOS date.
     #[must_use]
     pub const unsafe fn new_unchecked(date: u16) -> Self {
+        let date = NonZero::new(date).unwrap();
         Self(date)
     }
 
@@ -142,7 +143,7 @@ impl Date {
     /// ```
     #[must_use]
     pub const fn to_raw(self) -> u16 {
-        self.0
+        self.0.get()
     }
 
     /// Gets the year of this `Date`.
