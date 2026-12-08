@@ -118,6 +118,7 @@ impl Date {
                     u16::from(date.day()),
                 );
                 let date = (year << 9) | (month << 5) | day;
+                let date = NonZero::new(date).unwrap();
                 // SAFETY: `date` is a valid as the MS-DOS date.
                 Ok(unsafe { Self::new_unchecked(date) })
             }
@@ -177,7 +178,7 @@ impl Date {
         // TODO: use `u16::truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        (((self.to_raw() >> 5) & 0x0F) as u8).try_into().unwrap()
+        (((self.to_raw().get() >> 5) & 0x0F) as u8).try_into().unwrap()
     }
 
     /// Gets the day of this `Date`.
