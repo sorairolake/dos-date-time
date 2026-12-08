@@ -169,12 +169,12 @@ mod tests {
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
             Date::try_from(date!(2002-11-26)).unwrap(),
-            Date::new(0b0010_1101_0111_1010).unwrap()
+            Date::new(NonZero::new(0b0010_1101_0111_1010).unwrap()).unwrap()
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
             Date::try_from(date!(2018-11-17)).unwrap(),
-            Date::new(0b0100_1101_0111_0001).unwrap()
+            Date::new(NonZero::new(0b0100_1101_0111_0001).unwrap()).unwrap()
         );
         assert_eq!(Date::try_from(date!(2107-12-31)).unwrap(), Date::MAX);
         assert_eq!(Date::try_from(date!(2107-12-31)).unwrap(), Date::MAX);
@@ -209,12 +209,12 @@ mod tests {
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
             Date::try_from(civil::date(2002, 11, 26)).unwrap(),
-            Date::new(0b0010_1101_0111_1010).unwrap()
+            Date::new(NonZero::new(0b0010_1101_0111_1010).unwrap()).unwrap()
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
             Date::try_from(civil::date(2018, 11, 17)).unwrap(),
-            Date::new(0b0100_1101_0111_0001).unwrap()
+            Date::new(NonZero::new(0b0100_1101_0111_0001).unwrap()).unwrap()
         );
         assert_eq!(
             Date::try_from(civil::date(2107, 12, 31)).unwrap(),
@@ -237,18 +237,18 @@ mod tests {
 
     #[test]
     fn from_date_to_u16() {
-        assert_eq!(u16::from(Date::MIN), 0b0000_0000_0010_0001);
+        assert_eq!(u16::from(Date::MIN).get(), 0b0000_0000_0010_0001);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
-            u16::from(Date::new(0b0010_1101_0111_1010).unwrap()),
+            u16::from(Date::new(NonZero::new(0b0010_1101_0111_1010).unwrap()).unwrap()).get(),
             0b0010_1101_0111_1010
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
-            u16::from(Date::new(0b0100_1101_0111_0001).unwrap()),
+            u16::from(Date::new(NonZero::new(0b0100_1101_0111_0001).unwrap()).unwrap()).get(),
             0b0100_1101_0111_0001
         );
-        assert_eq!(u16::from(Date::MAX), 0b1111_1111_1001_1111);
+        assert_eq!(u16::from(Date::MAX).get(), 0b1111_1111_1001_1111);
     }
 
     #[test]
@@ -256,12 +256,12 @@ mod tests {
         assert_eq!(time::Date::from(Date::MIN), date!(1980-01-01));
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
-            time::Date::from(Date::new(0b0010_1101_0111_1010).unwrap()),
+            time::Date::from(Date::new(NonZero::new(0b0010_1101_0111_1010).unwrap()).unwrap()),
             date!(2002-11-26)
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
-            time::Date::from(Date::new(0b0100_1101_0111_0001).unwrap()),
+            time::Date::from(Date::new(NonZero::new(0b0100_1101_0111_0001).unwrap()).unwrap()),
             date!(2018-11-17)
         );
         assert_eq!(time::Date::from(Date::MAX), date!(2107-12-31));
@@ -273,12 +273,12 @@ mod tests {
         assert_eq!(civil::Date::from(Date::MIN), civil::date(1980, 1, 1));
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
-            civil::Date::from(Date::new(0b0010_1101_0111_1010).unwrap()),
+            civil::Date::from(Date::new(NonZero::new(0b0010_1101_0111_1010).unwrap()).unwrap()),
             civil::date(2002, 11, 26)
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
-            civil::Date::from(Date::new(0b0100_1101_0111_0001).unwrap()),
+            civil::Date::from(Date::new(NonZero::new(0b0100_1101_0111_0001).unwrap()).unwrap()),
             civil::date(2018, 11, 17)
         );
         assert_eq!(civil::Date::from(Date::MAX), civil::date(2107, 12, 31));
