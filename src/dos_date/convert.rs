@@ -145,6 +145,8 @@ impl From<Date> for civil::Date {
 
 #[cfg(test)]
 mod tests {
+    use core::num::NonZeroU16;
+
     use time::macros::date;
 
     use super::*;
@@ -237,18 +239,18 @@ mod tests {
 
     #[test]
     fn from_date_to_u16() {
-        assert_eq!(u16::from(Date::MIN).get(), 0b0000_0000_0010_0001);
+        assert_eq!(NonZeroU16::from(Date::MIN).get(), 0b0000_0000_0010_0001);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
-            u16::from(Date::new(NonZero::new(0b0010_1101_0111_1010).unwrap()).unwrap()).get(),
+            NonZeroU16::from(Date::new(NonZero::new(0b0010_1101_0111_1010).unwrap()).unwrap()).get(),
             0b0010_1101_0111_1010
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
-            u16::from(Date::new(NonZero::new(0b0100_1101_0111_0001).unwrap()).unwrap()).get(),
+            NonZeroU16::from(Date::new(NonZero::new(0b0100_1101_0111_0001).unwrap()).unwrap()).get(),
             0b0100_1101_0111_0001
         );
-        assert_eq!(u16::from(Date::MAX).get(), 0b1111_1111_1001_1111);
+        assert_eq!(NonZeroU16::from(Date::MAX).get(), 0b1111_1111_1001_1111);
     }
 
     #[test]
