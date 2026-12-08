@@ -12,7 +12,7 @@ mod convert;
 mod fmt;
 
 use time::Month;
-
+use core::num::NonZero;
 use crate::error::{DateRangeError, DateRangeErrorKind};
 
 /// `Date` is a type that represents the [MS-DOS date].
@@ -27,7 +27,7 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 /// [Kaitai Struct]: https://kaitai.io/
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[repr(transparent)]
-pub struct Date(u16);
+pub struct Date(NonZero<u16>);
 
 impl Date {
     /// Creates a new `Date` with the given underlying [`u16`] value.
@@ -46,7 +46,7 @@ impl Date {
     /// assert_eq!(Date::new(0b0000_0000_0010_0000), None);
     /// ```
     #[must_use]
-    pub fn new(date: u16) -> Option<Self> {
+    pub fn new(date: NonZero<u16>) -> Option<Self> {
         let (year, month, day) = (
             // TODO: use `u16::widen()` when stable.
             //
@@ -71,7 +71,7 @@ impl Date {
     ///
     /// The given value must be a valid MS-DOS date.
     #[must_use]
-    pub const unsafe fn new_unchecked(date: u16) -> Self {
+    pub const unsafe fn new_unchecked(date: NonZero<u16>) -> Self {
         Self(date)
     }
 
@@ -139,7 +139,7 @@ impl Date {
     /// assert_eq!(Date::MAX.to_raw(), 0b1111_1111_1001_1111);
     /// ```
     #[must_use]
-    pub const fn to_raw(self) -> u16 {
+    pub const fn to_raw(self) -> NonZero<u16> {
         self.0
     }
 
@@ -154,7 +154,7 @@ impl Date {
     /// assert_eq!(Date::MAX.year(), 2107);
     /// ```
     #[must_use]
-    pub const fn year(self) -> u16 {
+    pub const fn year(self) -> NonZero<u16> {
         1980 + (self.to_raw() >> 9)
     }
 
@@ -188,7 +188,7 @@ impl Date {
     /// assert_eq!(Date::MAX.day(), 31);
     /// ```
     #[must_use]
-    pub const fn day(self) -> u8 {
+    pub const fn day(self) -> NonZero<u8> {
         // TODO: use `u16::truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
