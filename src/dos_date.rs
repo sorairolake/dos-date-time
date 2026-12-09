@@ -228,13 +228,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn size_of() {
+    fn size_of_date() {
         assert_eq!(size_of::<Date>(), size_of::<u16>());
         assert_eq!(size_of::<Option<Date>>(), size_of::<u16>());
     }
 
     #[test]
-    fn align_of() {
+    fn align_of_date() {
         assert_eq!(align_of::<Date>(), align_of::<u16>());
         assert_eq!(align_of::<Option<Date>>(), align_of::<u16>());
     }
