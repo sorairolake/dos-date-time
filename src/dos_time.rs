@@ -226,12 +226,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn size_of() {
+    fn size_of_time() {
         assert_eq!(size_of::<Time>(), size_of::<u16>());
     }
 
     #[test]
-    fn align_of() {
+    fn align_of_time() {
         assert_eq!(align_of::<Time>(), align_of::<u16>());
     }
 
