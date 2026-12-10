@@ -261,6 +261,18 @@ mod tests {
     use crate::error::DateTimeRangeErrorKind;
 
     #[test]
+    fn size_of_date_time() {
+        assert_eq!(size_of::<DateTime>(), size_of::<[u16; 2]>());
+        assert_eq!(size_of::<Option<DateTime>>(), size_of::<[u16; 2]>());
+    }
+
+    #[test]
+    fn align_of_date_time() {
+        assert_eq!(align_of::<DateTime>(), align_of::<[u16; 2]>());
+        assert_eq!(align_of::<Option<DateTime>>(), align_of::<[u16; 2]>());
+    }
+
+    #[test]
     fn clone() {
         assert_eq!(DateTime::MIN.clone(), DateTime::MIN);
     }
