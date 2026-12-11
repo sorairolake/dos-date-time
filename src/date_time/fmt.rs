@@ -29,7 +29,7 @@ impl fmt::Display for DateTime {
 
 #[cfg(test)]
 mod tests {
-    use time::macros::datetime;
+    use ::time::macros::datetime;
 
     use super::*;
 
