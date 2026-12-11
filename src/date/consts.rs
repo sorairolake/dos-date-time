@@ -38,7 +38,7 @@ impl Date {
 
 #[cfg(test)]
 mod tests {
-    use time::macros::date;
+    use ::time::macros::date;
 
     use super::*;
 
