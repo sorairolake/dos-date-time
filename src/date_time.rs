@@ -11,7 +11,7 @@ mod consts;
 mod convert;
 mod fmt;
 
-use time::Month;
+use ::time::Month;
 
 use crate::{Date, Time, error::DateTimeRangeError};
 
