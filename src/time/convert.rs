@@ -9,8 +9,8 @@ use jiff::civil;
 
 use super::Time;
 
-impl From<time::Time> for Time {
-    /// Converts a [`time::Time`] to a `Time`.
+impl From<::time::Time> for Time {
+    /// Converts a [`time::Time`](::time::Time) to a `Time`.
     ///
     /// <div class="warning">
     ///
@@ -27,7 +27,7 @@ impl From<time::Time> for Time {
     /// assert_eq!(Time::from(time!(00:00:00)), Time::MIN);
     /// assert_eq!(Time::from(time!(23:59:58)), Time::MAX);
     /// ```
-    fn from(time: time::Time) -> Self {
+    fn from(time: ::time::Time) -> Self {
         Self::from_time(time)
     }
 }
@@ -73,7 +73,7 @@ impl From<civil::Time> for Time {
             // - <https://github.com/rust-lang/rust/issues/154650>
             time.second().cast_unsigned(),
         );
-        let time = time::Time::from_hms(hour, minute, second).unwrap();
+        let time = ::time::Time::from_hms(hour, minute, second).unwrap();
         Self::from_time(time)
     }
 }
@@ -85,8 +85,8 @@ impl From<Time> for u16 {
 }
 
 #[expect(clippy::fallible_impl_from)]
-impl From<Time> for time::Time {
-    /// Converts a `Time` to a [`time::Time`].
+impl From<Time> for ::time::Time {
+    /// Converts a `Time` to a [`time::Time`](::time::Time).
     ///
     /// # Examples
     ///
@@ -135,13 +135,13 @@ impl From<Time> for civil::Time {
 
 #[cfg(test)]
 mod tests {
-    use time::macros::time;
+    use ::time::macros::time;
 
     use super::*;
 
     #[test]
     fn from_time_time_to_time() {
-        assert_eq!(Time::from(time::Time::MIDNIGHT), Time::MIN);
+        assert_eq!(Time::from(::time::Time::MIDNIGHT), Time::MIN);
         assert_eq!(Time::from(time!(00:00:01)), Time::MIN);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
@@ -194,18 +194,18 @@ mod tests {
 
     #[test]
     fn from_time_to_time_time() {
-        assert_eq!(time::Time::from(Time::MIN), time::Time::MIDNIGHT);
+        assert_eq!(::time::Time::from(Time::MIN), ::time::Time::MIDNIGHT);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
-            time::Time::from(Time::new(0b1001_1011_0010_0000).unwrap()),
+            ::time::Time::from(Time::new(0b1001_1011_0010_0000).unwrap()),
             time!(19:25:00)
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
-            time::Time::from(Time::new(0b0101_0100_1100_1111).unwrap()),
+            ::time::Time::from(Time::new(0b0101_0100_1100_1111).unwrap()),
             time!(10:38:30)
         );
-        assert_eq!(time::Time::from(Time::MAX), time!(23:59:58));
+        assert_eq!(::time::Time::from(Time::MAX), time!(23:59:58));
     }
 
     #[cfg(feature = "jiff")]
