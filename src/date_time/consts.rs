@@ -49,7 +49,7 @@ impl DateTime {
 
 #[cfg(test)]
 mod tests {
-    use time::macros::{date, time};
+    use ::time::macros::{date, time};
 
     use super::*;
 
@@ -57,7 +57,7 @@ mod tests {
     fn min() {
         assert_eq!(
             DateTime::MIN,
-            DateTime::from_date_time(date!(1980-01-01), time::Time::MIDNIGHT).unwrap()
+            DateTime::from_date_time(date!(1980-01-01), ::time::Time::MIDNIGHT).unwrap()
         );
         assert_eq!(DateTime::MIN.date(), Date::MIN);
         assert_eq!(DateTime::MIN.time(), Time::MIN);
