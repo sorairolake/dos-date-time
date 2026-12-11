@@ -38,7 +38,7 @@ impl Time {
 
 #[cfg(test)]
 mod tests {
-    use time::macros::time;
+    use ::time::macros::time;
 
     use super::*;
 
