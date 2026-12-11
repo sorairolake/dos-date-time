@@ -77,11 +77,11 @@ extern crate std;
 
 mod date;
 mod date_time;
-mod time;
 pub mod error;
+mod time;
 
+pub use ::time;
 #[cfg(feature = "jiff")]
 pub use jiff;
-pub use ::time;
 
 pub use crate::{date::Date, date_time::DateTime, time::Time};
