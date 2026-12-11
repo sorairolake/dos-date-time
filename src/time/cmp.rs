@@ -8,7 +8,7 @@
 mod tests {
     use core::cmp::Ordering;
 
-    use time::macros::time;
+    use ::time::macros::time;
 
     use super::super::Time;
 
