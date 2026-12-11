@@ -6,7 +6,7 @@
 
 #[cfg(feature = "jiff")]
 use jiff::civil;
-use time::PlainDateTime;
+use ::time::PlainDateTime;
 
 use super::DateTime;
 use crate::error::DateTimeRangeError;
@@ -146,7 +146,7 @@ impl From<DateTime> for civil::DateTime {
 
 #[cfg(test)]
 mod tests {
-    use time::macros::datetime;
+    use ::time::macros::datetime;
 
     use super::*;
     use crate::{Date, Time, error::DateTimeRangeErrorKind};
