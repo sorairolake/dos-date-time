@@ -85,4 +85,4 @@ pub use time;
 #[cfg(feature = "jiff")]
 pub use jiff;
 
-pub use crate::{date::Date, date_time::DateTime, time::Time};
+pub use crate::{date::Date, date_time::DateTime, dos_time::Time};
