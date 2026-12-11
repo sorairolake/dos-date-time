@@ -6,9 +6,13 @@
 //!
 //! [MS-DOS time]: https://learn.microsoft.com/en-us/windows/win32/sysinfo/ms-dos-date-and-time
 
+#[path = "time/cmp.rs"]
 mod cmp;
+#[path = "time/consts.rs"]
 mod consts;
+#[path = "time/convert.rs"]
 mod convert;
+#[path = "time/fmt.rs"]
 mod fmt;
 
 /// `Time` is a type that represents the [MS-DOS time].
