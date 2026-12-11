@@ -10,10 +10,10 @@ use jiff::civil;
 use super::Date;
 use crate::error::DateRangeError;
 
-impl TryFrom<time::Date> for Date {
+impl TryFrom<::time::Date> for Date {
     type Error = DateRangeError;
 
-    /// Converts a [`time::Date`] to a `Date`.
+    /// Converts a [`time::Date`](::time::Date) to a `Date`.
     ///
     /// # Errors
     ///
@@ -32,7 +32,7 @@ impl TryFrom<time::Date> for Date {
     /// // After `2107-12-31`.
     /// assert!(Date::try_from(date!(2108-01-01)).is_err());
     /// ```
-    fn try_from(date: time::Date) -> Result<Self, Self::Error> {
+    fn try_from(date: ::time::Date) -> Result<Self, Self::Error> {
         Self::from_date(date)
     }
 }
@@ -81,7 +81,7 @@ impl TryFrom<civil::Date> for Date {
             // - <https://github.com/rust-lang/rust/issues/154650>
             date.day().cast_unsigned(),
         );
-        let date = time::Date::from_calendar_date(year, month, day).unwrap();
+        let date = ::time::Date::from_calendar_date(year, month, day).unwrap();
         Self::from_date(date)
     }
 }
@@ -93,8 +93,8 @@ impl From<Date> for u16 {
 }
 
 #[expect(clippy::fallible_impl_from)]
-impl From<Date> for time::Date {
-    /// Converts a `Date` to a [`time::Date`].
+impl From<Date> for ::time::Date {
+    /// Converts a `Date` to a [`time::Date`](::time::Date).
     ///
     /// # Examples
     ///
@@ -143,7 +143,7 @@ impl From<Date> for civil::Date {
 
 #[cfg(test)]
 mod tests {
-    use time::macros::date;
+    use ::time::macros::date;
 
     use super::*;
     use crate::error::DateRangeErrorKind;
@@ -251,18 +251,18 @@ mod tests {
 
     #[test]
     fn from_date_to_time_date() {
-        assert_eq!(time::Date::from(Date::MIN), date!(1980-01-01));
+        assert_eq!(::time::Date::from(Date::MIN), date!(1980-01-01));
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
-            time::Date::from(Date::new(0b0010_1101_0111_1010).unwrap()),
+            ::time::Date::from(Date::new(0b0010_1101_0111_1010).unwrap()),
             date!(2002-11-26)
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
-            time::Date::from(Date::new(0b0100_1101_0111_0001).unwrap()),
+            ::time::Date::from(Date::new(0b0100_1101_0111_0001).unwrap()),
             date!(2018-11-17)
         );
-        assert_eq!(time::Date::from(Date::MAX), date!(2107-12-31));
+        assert_eq!(::time::Date::from(Date::MAX), date!(2107-12-31));
     }
 
     #[cfg(feature = "jiff")]
