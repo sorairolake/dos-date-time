@@ -78,9 +78,10 @@ extern crate std;
 mod date;
 mod date_time;
 pub mod error;
-mod time;
+#[path = "time.rs"]
+mod dos_time;
 
-pub use ::time;
+pub use time;
 #[cfg(feature = "jiff")]
 pub use jiff;
 
