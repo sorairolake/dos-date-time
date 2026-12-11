@@ -13,7 +13,7 @@ mod fmt;
 
 use core::num::NonZero;
 
-use time::Month;
+use ::time::Month;
 
 use crate::error::{DateRangeError, DateRangeErrorKind};
 
