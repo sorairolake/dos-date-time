@@ -75,13 +75,13 @@ extern crate alloc;
 #[cfg(feature = "std")]
 extern crate std;
 
-mod dos_date;
-mod dos_date_time;
-mod dos_time;
+mod date;
+mod date_time;
+mod time;
 pub mod error;
 
 #[cfg(feature = "jiff")]
 pub use jiff;
-pub use time;
+pub use ::time;
 
-pub use crate::{dos_date::Date, dos_date_time::DateTime, dos_time::Time};
+pub use crate::{date::Date, date_time::DateTime, time::Time};
