@@ -4,10 +4,10 @@
 
 //! Error types for this crate.
 
-mod dos_date;
-mod dos_date_time;
+mod date;
+mod date_time;
 
 pub use self::{
-    dos_date::{DateRangeError, DateRangeErrorKind},
-    dos_date_time::{DateTimeRangeError, DateTimeRangeErrorKind},
+    date::{DateRangeError, DateRangeErrorKind},
+    date_time::{DateTimeRangeError, DateTimeRangeErrorKind},
 };
