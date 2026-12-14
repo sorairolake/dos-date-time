@@ -172,7 +172,7 @@ impl Date {
     /// assert_eq!(Date::MAX.month(), 12);
     /// ```
     #[must_use]
-    pub fn month(self) -> u8 {
+    pub const fn month(self) -> u8 {
         // TODO: use `u16::truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
@@ -411,6 +411,11 @@ mod tests {
             11
         );
         assert_eq!(Date::MAX.month(), 12);
+    }
+
+    #[test]
+    const fn month_is_const_fn() {
+        const _: u8 = Date::MIN.month();
     }
 
     #[test]
