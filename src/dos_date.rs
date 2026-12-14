@@ -174,11 +174,11 @@ impl Date {
     /// assert_eq!(Date::MAX.month(), Month::December);
     /// ```
     #[must_use]
-    pub fn month(self) -> Month {
+    pub fn month(self) -> u8 {
         // TODO: use `u16::truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        (((self.to_raw() >> 5) & 0x0F) as u8).try_into().unwrap()
+        ((self.to_raw() >> 5) & 0x0F) as u8
     }
 
     /// Gets the day of this `Date`.
