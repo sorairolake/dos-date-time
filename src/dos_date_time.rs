@@ -11,8 +11,6 @@ mod consts;
 mod convert;
 mod fmt;
 
-use time::Month;
-
 use crate::{Date, Time, error::DateTimeRangeError};
 
 /// `DateTime` is a type that combines a [`Date`] and a [`Time`] and represents
@@ -161,7 +159,7 @@ impl DateTime {
     /// # Examples
     ///
     /// ```
-    /// use dos_date_time::{DateTime, time::Month};
+    /// use dos_date_time::DateTime;
     ///
     /// assert_eq!(DateTime::MIN.month(), 1);
     /// assert_eq!(DateTime::MAX.month(), 12);
