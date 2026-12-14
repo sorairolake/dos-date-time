@@ -13,8 +13,6 @@ mod fmt;
 
 use core::num::NonZero;
 
-use time::Month;
-
 use crate::error::{DateRangeError, DateRangeErrorKind};
 
 /// `Date` is a type that represents the [MS-DOS date].
@@ -168,7 +166,7 @@ impl Date {
     /// # Examples
     ///
     /// ```
-    /// use dos_date_time::{Date, time::Month};
+    /// use dos_date_time::Date;
     ///
     /// assert_eq!(Date::MIN.month(), 1);
     /// assert_eq!(Date::MAX.month(), 12);
