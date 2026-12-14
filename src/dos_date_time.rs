@@ -165,7 +165,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.month(), 12);
     /// ```
     #[must_use]
-    pub fn month(self) -> u8 {
+    pub const fn month(self) -> u8 {
         self.date().month()
     }
 
@@ -556,6 +556,11 @@ mod tests {
             11
         );
         assert_eq!(DateTime::MAX.month(), 12);
+    }
+
+    #[test]
+    const fn month_is_const_fn() {
+        const _: u8 = DateTime::MIN.month();
     }
 
     #[test]
