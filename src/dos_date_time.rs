@@ -167,7 +167,7 @@ impl DateTime {
     /// assert_eq!(DateTime::MAX.month(), Month::December);
     /// ```
     #[must_use]
-    pub fn month(self) -> Month {
+    pub fn month(self) -> u8 {
         self.date().month()
     }
 
