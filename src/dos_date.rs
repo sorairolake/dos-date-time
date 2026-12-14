@@ -160,7 +160,6 @@ impl Date {
         1980 + (self.to_raw() >> 9)
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Gets the month of this `Date`.
     ///
     /// # Examples
