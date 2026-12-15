@@ -141,6 +141,8 @@ impl DateTime {
 
     /// Gets the year of this `DateTime`.
     ///
+    /// The returned value will always be in the range `1980..=2107`.
+    ///
     /// # Examples
     ///
     /// ```
@@ -155,6 +157,8 @@ impl DateTime {
     }
 
     /// Gets the month of this `DateTime`.
+    ///
+    /// The returned value will always be in the range `1..=12`.
     ///
     /// # Examples
     ///
@@ -171,6 +175,8 @@ impl DateTime {
 
     /// Gets the day of this `DateTime`.
     ///
+    /// The returned value will always be in the range `1..=31`.
+    ///
     /// # Examples
     ///
     /// ```
@@ -185,6 +191,8 @@ impl DateTime {
     }
 
     /// Gets the hour of this `DateTime`.
+    ///
+    /// The returned value will always be in the range `0..=23`.
     ///
     /// # Examples
     ///
@@ -201,6 +209,8 @@ impl DateTime {
 
     /// Gets the minute of this `DateTime`.
     ///
+    /// The returned value will always be in the range `0..=59`.
+    ///
     /// # Examples
     ///
     /// ```
@@ -215,6 +225,8 @@ impl DateTime {
     }
 
     /// Gets the second of this `DateTime`.
+    ///
+    /// The returned value will always be in the range `0..=58`.
     ///
     /// # Examples
     ///
