@@ -147,6 +147,8 @@ impl Date {
 
     /// Gets the year of this `Date`.
     ///
+    /// The returned value will always be in the range `1980..=2107`.
+    ///
     /// # Examples
     ///
     /// ```
@@ -161,6 +163,8 @@ impl Date {
     }
 
     /// Gets the month of this `Date`.
+    ///
+    /// The returned value will always be in the range `1..=12`.
     ///
     /// # Examples
     ///
@@ -179,6 +183,8 @@ impl Date {
     }
 
     /// Gets the day of this `Date`.
+    ///
+    /// The returned value will always be in the range `1..=31`.
     ///
     /// # Examples
     ///
