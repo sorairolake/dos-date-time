@@ -105,7 +105,11 @@ impl From<Date> for time::Date {
     /// assert_eq!(time::Date::from(Date::MAX), date!(2107-12-31));
     /// ```
     fn from(date: Date) -> Self {
-        let (year, month, day) = (date.year().into(), date.month(), date.day());
+        let (year, month, day) = (
+            date.year().into(),
+            date.month().try_into().unwrap(),
+            date.day(),
+        );
         Self::from_calendar_date(year, month, day).unwrap()
     }
 }
@@ -131,7 +135,7 @@ impl From<Date> for civil::Date {
             // TODO: use `u8::strict_cast_signed()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154650>
-            u8::from(date.month()).cast_signed(),
+            date.month().cast_signed(),
             // TODO: use `u8::strict_cast_signed()` when stable.
             //
             // - <https://github.com/rust-lang/rust/issues/154650>

@@ -13,8 +13,6 @@ mod fmt;
 
 use core::num::NonZero;
 
-use time::Month;
-
 use crate::error::{DateRangeError, DateRangeErrorKind};
 
 /// `Date` is a type that represents the [MS-DOS date].
@@ -162,23 +160,22 @@ impl Date {
         1980 + (self.to_raw() >> 9)
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Gets the month of this `Date`.
     ///
     /// # Examples
     ///
     /// ```
-    /// use dos_date_time::{Date, time::Month};
+    /// use dos_date_time::Date;
     ///
-    /// assert_eq!(Date::MIN.month(), Month::January);
-    /// assert_eq!(Date::MAX.month(), Month::December);
+    /// assert_eq!(Date::MIN.month(), 1);
+    /// assert_eq!(Date::MAX.month(), 12);
     /// ```
     #[must_use]
-    pub fn month(self) -> Month {
+    pub const fn month(self) -> u8 {
         // TODO: use `u16::truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        (((self.to_raw() >> 5) & 0x0F) as u8).try_into().unwrap()
+        ((self.to_raw() >> 5) & 0x0F) as u8
     }
 
     /// Gets the day of this `Date`.
@@ -401,18 +398,17 @@ mod tests {
 
     #[test]
     fn month() {
-        assert_eq!(Date::MIN.month(), Month::January);
+        assert_eq!(Date::MIN.month(), 1);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
-        assert_eq!(
-            Date::new(0b0010_1101_0111_1010).unwrap().month(),
-            Month::November
-        );
+        assert_eq!(Date::new(0b0010_1101_0111_1010).unwrap().month(), 11);
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
-        assert_eq!(
-            Date::new(0b0100_1101_0111_0001).unwrap().month(),
-            Month::November
-        );
-        assert_eq!(Date::MAX.month(), Month::December);
+        assert_eq!(Date::new(0b0100_1101_0111_0001).unwrap().month(), 11);
+        assert_eq!(Date::MAX.month(), 12);
+    }
+
+    #[test]
+    const fn month_is_const_fn() {
+        const _: u8 = Date::MIN.month();
     }
 
     #[test]

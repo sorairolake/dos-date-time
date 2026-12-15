@@ -11,8 +11,6 @@ mod consts;
 mod convert;
 mod fmt;
 
-use time::Month;
-
 use crate::{Date, Time, error::DateTimeRangeError};
 
 /// `DateTime` is a type that combines a [`Date`] and a [`Time`] and represents
@@ -161,13 +159,13 @@ impl DateTime {
     /// # Examples
     ///
     /// ```
-    /// use dos_date_time::{DateTime, time::Month};
+    /// use dos_date_time::DateTime;
     ///
-    /// assert_eq!(DateTime::MIN.month(), Month::January);
-    /// assert_eq!(DateTime::MAX.month(), Month::December);
+    /// assert_eq!(DateTime::MIN.month(), 1);
+    /// assert_eq!(DateTime::MAX.month(), 12);
     /// ```
     #[must_use]
-    pub fn month(self) -> Month {
+    pub const fn month(self) -> u8 {
         self.date().month()
     }
 
@@ -538,7 +536,7 @@ mod tests {
 
     #[test]
     fn month() {
-        assert_eq!(DateTime::MIN.month(), Month::January);
+        assert_eq!(DateTime::MIN.month(), 1);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
             DateTime::new(
@@ -546,7 +544,7 @@ mod tests {
                 Time::new(0b1001_1011_0010_0000).unwrap()
             )
             .month(),
-            Month::November
+            11
         );
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
         assert_eq!(
@@ -555,9 +553,14 @@ mod tests {
                 Time::new(0b0101_0100_1100_1111).unwrap()
             )
             .month(),
-            Month::November
+            11
         );
-        assert_eq!(DateTime::MAX.month(), Month::December);
+        assert_eq!(DateTime::MAX.month(), 12);
+    }
+
+    #[test]
+    const fn month_is_const_fn() {
+        const _: u8 = DateTime::MIN.month();
     }
 
     #[test]
