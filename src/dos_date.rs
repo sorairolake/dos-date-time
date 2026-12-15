@@ -400,15 +400,9 @@ mod tests {
     fn month() {
         assert_eq!(Date::MIN.month(), 1);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
-        assert_eq!(
-            Date::new(0b0010_1101_0111_1010).unwrap().month(),
-            11
-        );
+        assert_eq!(Date::new(0b0010_1101_0111_1010).unwrap().month(), 11);
         // <https://github.com/zip-rs/zip/blob/v0.6.4/src/types.rs#L553-L569>.
-        assert_eq!(
-            Date::new(0b0100_1101_0111_0001).unwrap().month(),
-            11
-        );
+        assert_eq!(Date::new(0b0100_1101_0111_0001).unwrap().month(), 11);
         assert_eq!(Date::MAX.month(), 12);
     }
 
