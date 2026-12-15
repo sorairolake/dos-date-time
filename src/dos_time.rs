@@ -144,6 +144,8 @@ impl Time {
 
     /// Gets the hour of this `Time`.
     ///
+    /// The returned value will always be in the range `0..=23`.
+    ///
     /// # Examples
     ///
     /// ```
@@ -161,6 +163,8 @@ impl Time {
     }
 
     /// Gets the minute of this `Time`.
+    ///
+    /// The returned value will always be in the range `0..=59`.
     ///
     /// # Examples
     ///
@@ -180,6 +184,8 @@ impl Time {
 
     #[expect(clippy::cast_possible_truncation)]
     /// Gets the second of this `Time`.
+    ///
+    /// The returned value will always be in the range `0..=58`.
     ///
     /// # Examples
     ///
