@@ -19,6 +19,8 @@ project adheres to https://semver.org/[Semantic Versioning].
 === Changed
 
 * Bump `jiff` to 1.0.0 ({pull-request-url}/167[#167])
+* Change `Date::month()` to return `u8` ({pull-request-url}/218[#218])
+* Change `DateTime::month()` to return `u8` ({pull-request-url}/218[#218])
 
 === Removed
 
