@@ -24,9 +24,7 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 ///
 /// # Layout
 ///
-/// `Date` is guaranteed to have the same layout and bit validity as [`u16`] with the exception that the all-zero bit pattern is invalid:
-///
-/// `Option<Date>` is guaranteed to be ABI-compatible with [`u16`], including in FFI:
+/// `Date` is guaranteed to have the same layout and bit validity as [`u16`] with the exception that the all-zero bit pattern is invalid. `Option<Date>` is guaranteed to be ABI-compatible with [`u16`], including in FFI.
 ///
 /// Thanks to the [null pointer optimization], `Date` and `Option<Date>` are
 /// guaranteed to have the same size and alignment:
