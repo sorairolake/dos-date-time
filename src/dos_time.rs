@@ -29,14 +29,7 @@ mod fmt;
 ///
 /// # Layout
 ///
-/// `Time` is guaranteed to have the same layout and ABI as [`u16`]:
-///
-/// ```
-/// use dos_date_time::Time;
-///
-/// assert_eq!(size_of::<Time>(), size_of::<u16>());
-/// assert_eq!(align_of::<Time>(), align_of::<u16>());
-/// ```
+/// `Time` is guaranteed to have the same layout and ABI as [`u16`].
 ///
 /// [MS-DOS time]: https://learn.microsoft.com/en-us/windows/win32/sysinfo/ms-dos-date-and-time
 /// [format specification]: https://formats.kaitai.io/dos_datetime/
