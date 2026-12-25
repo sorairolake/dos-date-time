@@ -22,9 +22,21 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 /// See the [format specification] for [Kaitai Struct] for more details on the
 /// structure of the MS-DOS date.
 ///
+/// # Layout
+///
+/// Thanks to the [null pointer optimization], `Date` and `Option<Date>` are guaranteed to have the same size and alignment:
+///
+/// ```
+/// use dos_date_time::Date;
+///
+/// assert_eq!(size_of::<Date>(), size_of::<Option<Date>>());
+/// assert_eq!(align_of::<Date>(), align_of::<Option<Date>>());
+/// ```
+///
 /// [MS-DOS date]: https://learn.microsoft.com/en-us/windows/win32/sysinfo/ms-dos-date-and-time
 /// [format specification]: https://formats.kaitai.io/dos_datetime/
 /// [Kaitai Struct]: https://kaitai.io/
+/// [null pointer optimization]: core::option#representation
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[repr(transparent)]
 pub struct Date(NonZero<u16>);
