@@ -24,7 +24,8 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 ///
 /// # Layout
 ///
-/// Thanks to the [null pointer optimization], `Date` and `Option<Date>` are guaranteed to have the same size and alignment:
+/// Thanks to the [null pointer optimization], `Date` and `Option<Date>` are
+/// guaranteed to have the same size and alignment:
 ///
 /// ```
 /// use dos_date_time::Date;
