@@ -27,6 +27,17 @@ mod fmt;
 /// See the [format specification] for [Kaitai Struct] for more details on the
 /// structure of the MS-DOS time.
 ///
+/// # Layout
+///
+/// `Time` is guaranteed to have the same layout and ABI as [`u16`]:
+///
+/// ```
+/// use dos_date_time::Time;
+///
+/// assert_eq!(size_of::<Time>(), size_of::<u16>());
+/// assert_eq!(align_of::<Time>(), align_of::<u16>());
+/// ```
+///
 /// [MS-DOS time]: https://learn.microsoft.com/en-us/windows/win32/sysinfo/ms-dos-date-and-time
 /// [format specification]: https://formats.kaitai.io/dos_datetime/
 /// [Kaitai Struct]: https://kaitai.io/
