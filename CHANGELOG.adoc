@@ -25,6 +25,9 @@ project adheres to https://semver.org/[Semantic Versioning].
 === Removed
 
 * Remove `chrono` support ({pull-request-url}/174[#174])
+* Remove `Date::is_valid()` ({pull-request-url}/234[#234])
+* Remove `Time::is_valid()` ({pull-request-url}/234[#234])
+* Remove `DateTime::is_valid()` ({pull-request-url}/234[#234])
 
 == {compare-url}/v0.2.2\...v0.3.0[0.3.0] - 2026-02-28
 
