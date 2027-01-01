@@ -8,7 +8,15 @@
 use jiff::civil;
 
 use super::Date;
-use crate::error::DateRangeError;
+use crate::error::{DateRangeError, InvalidDateError};
+
+impl TryFrom<u16> for Date {
+    type Error = InvalidDateError;
+
+    fn try_from(date: u16) -> Result<Self, Self::Error> {
+        Self::new(date).ok_or(Self::Error)
+    }
+}
 
 impl TryFrom<time::Date> for Date {
     type Error = DateRangeError;
@@ -151,6 +159,36 @@ mod tests {
 
     use super::*;
     use crate::error::DateRangeErrorKind;
+
+    #[test]
+    fn try_from_u16_to_date() {
+        assert_eq!(Date::try_from(0b0000_0000_0010_0001).unwrap(), Date::MIN);
+        assert_eq!(Date::try_from(0b1111_1111_1001_1111).unwrap(), Date::MAX);
+    }
+
+    #[test]
+    fn try_from_u16_to_date_with_invalid_date() {
+        // The Day field is 0.
+        assert!(
+            Date::try_from(0b0000_0000_0010_0000).unwrap_err(),
+            InvalidDateError
+        );
+        // The Day field is 30, which is after the last day of February.
+        assert!(
+            Date::try_from(0b0000_0000_0101_1110).unwrap_err(),
+            InvalidDateError
+        );
+        // The Month field is 0.
+        assert!(
+            Date::try_from(0b0000_0000_0000_0001).unwrap_err(),
+            InvalidDateError
+        );
+        // The Month field is 13.
+        assert!(
+            Date::try_from(0b0000_0001_1010_0001).unwrap_err(),
+            InvalidDateError
+        );
+    }
 
     #[test]
     fn try_from_time_date_to_date_before_dos_date_epoch() {
