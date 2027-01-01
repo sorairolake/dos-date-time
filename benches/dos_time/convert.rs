@@ -8,6 +8,11 @@ use jiff::civil;
 use test::Bencher;
 
 #[bench]
+fn try_from_u16_to_time(b: &mut Bencher) {
+    b.iter(|| Time::try_from(u16::MIN).unwrap());
+}
+
+#[bench]
 fn from_time_time_to_time(b: &mut Bencher) {
     b.iter(|| Time::from(time::Time::MIDNIGHT));
 }
