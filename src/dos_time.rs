@@ -16,7 +16,7 @@ mod serde;
 #[cfg(feature = "serde")]
 use ::serde::{Deserialize, Serialize};
 
-#[expect(clippy::unsafe_derive_deserialize)]
+#[cfg_attr(feature = "serde", expect(clippy::unsafe_derive_deserialize))]
 /// `Time` is a type that represents the [MS-DOS time].
 ///
 /// This is a packed 16-bit unsigned integer value.

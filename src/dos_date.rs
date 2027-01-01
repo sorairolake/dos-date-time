@@ -20,7 +20,7 @@ use ::serde::{Deserialize, Serialize};
 
 use crate::error::{DateRangeError, DateRangeErrorKind};
 
-#[expect(clippy::unsafe_derive_deserialize)]
+#[cfg_attr(feature = "serde", expect(clippy::unsafe_derive_deserialize))]
 /// `Date` is a type that represents the [MS-DOS date].
 ///
 /// This is a packed 16-bit unsigned integer value.
