@@ -169,22 +169,22 @@ mod tests {
     #[test]
     fn try_from_u16_to_date_with_invalid_date() {
         // The Day field is 0.
-        assert!(
+        assert_eq!(
             Date::try_from(0b0000_0000_0010_0000).unwrap_err(),
             InvalidDateError
         );
         // The Day field is 30, which is after the last day of February.
-        assert!(
+        assert_eq!(
             Date::try_from(0b0000_0000_0101_1110).unwrap_err(),
             InvalidDateError
         );
         // The Month field is 0.
-        assert!(
+        assert_eq!(
             Date::try_from(0b0000_0000_0000_0001).unwrap_err(),
             InvalidDateError
         );
         // The Month field is 13.
-        assert!(
+        assert_eq!(
             Date::try_from(0b0000_0001_1010_0001).unwrap_err(),
             InvalidDateError
         );
