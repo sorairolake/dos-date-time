@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-//! [Serde] support for [`FileTime`](super::FileTime).
+//! [Serde] support for [`Date`](super::Date).
 //!
 //! [Serde]: https://serde.rs/
 
@@ -15,61 +15,61 @@ mod tests {
     #[cfg(feature = "std")]
     use test_strategy::proptest;
 
-    use super::super::FileTime;
+    use super::super::Date;
 
     #[derive(Debug, Deserialize, Eq, PartialEq, Serialize)]
     struct Test {
-        time: FileTime,
+        date: Date,
     }
 
     #[derive(Debug, Deserialize, Eq, PartialEq, Serialize)]
     struct TestOption {
-        time: Option<FileTime>,
+        date: Option<Date>,
     }
 
     #[test]
     fn serde() {
         serde_test::assert_tokens(
             &Test {
-                time: FileTime::NT_TIME_EPOCH,
+                date: Date::NT_TIME_EPOCH,
             },
             &[
                 Token::Struct {
                     name: "Test",
                     len: 1,
                 },
-                Token::Str("time"),
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::Str("date"),
+                Token::NewtypeStruct { name: "Date" },
                 Token::U64(u64::MIN),
                 Token::StructEnd,
             ],
         );
         serde_test::assert_tokens(
             &Test {
-                time: FileTime::UNIX_EPOCH,
+                date: Date::UNIX_EPOCH,
             },
             &[
                 Token::Struct {
                     name: "Test",
                     len: 1,
                 },
-                Token::Str("time"),
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::Str("date"),
+                Token::NewtypeStruct { name: "Date" },
                 Token::U64(116_444_736_000_000_000),
                 Token::StructEnd,
             ],
         );
         serde_test::assert_tokens(
             &Test {
-                time: FileTime::MAX,
+                date: Date::MAX,
             },
             &[
                 Token::Struct {
                     name: "Test",
                     len: 1,
                 },
-                Token::Str("time"),
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::Str("date"),
+                Token::NewtypeStruct { name: "Date" },
                 Token::U64(u64::MAX),
                 Token::StructEnd,
             ],
@@ -84,10 +84,10 @@ mod tests {
                     name: "Test",
                     len: 1,
                 },
-                Token::Str("time"),
-                Token::BorrowedStr("FileTime"),
+                Token::Str("date"),
+                Token::BorrowedStr("Date"),
             ],
-            r#"invalid type: string "FileTime", expected tuple struct FileTime"#,
+            r#"invalid type: string "Date", expected tuple struct Date"#,
         );
         serde_test::assert_de_tokens_error::<Test>(
             &[
@@ -95,8 +95,8 @@ mod tests {
                     name: "Test",
                     len: 1,
                 },
-                Token::Str("time"),
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::Str("date"),
+                Token::NewtypeStruct { name: "Date" },
                 Token::Bool(bool::default()),
             ],
             "invalid type: boolean `false`, expected u64",
@@ -107,8 +107,8 @@ mod tests {
                     name: "Test",
                     len: 1,
                 },
-                Token::Str("time"),
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::Str("date"),
+                Token::NewtypeStruct { name: "Date" },
                 Token::I64(i64::MIN),
             ],
             "invalid value: integer `-9223372036854775808`, expected u64",
@@ -119,60 +119,60 @@ mod tests {
     fn serde_optional() {
         serde_test::assert_tokens(
             &TestOption {
-                time: Some(FileTime::NT_TIME_EPOCH),
+                date: Some(Date::NT_TIME_EPOCH),
             },
             &[
                 Token::Struct {
                     name: "TestOption",
                     len: 1,
                 },
-                Token::Str("time"),
+                Token::Str("date"),
                 Token::Some,
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::NewtypeStruct { name: "Date" },
                 Token::U64(u64::MIN),
                 Token::StructEnd,
             ],
         );
         serde_test::assert_tokens(
             &TestOption {
-                time: Some(FileTime::UNIX_EPOCH),
+                date: Some(Date::UNIX_EPOCH),
             },
             &[
                 Token::Struct {
                     name: "TestOption",
                     len: 1,
                 },
-                Token::Str("time"),
+                Token::Str("date"),
                 Token::Some,
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::NewtypeStruct { name: "Date" },
                 Token::U64(116_444_736_000_000_000),
                 Token::StructEnd,
             ],
         );
         serde_test::assert_tokens(
             &TestOption {
-                time: Some(FileTime::MAX),
+                date: Some(Date::MAX),
             },
             &[
                 Token::Struct {
                     name: "TestOption",
                     len: 1,
                 },
-                Token::Str("time"),
+                Token::Str("date"),
                 Token::Some,
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::NewtypeStruct { name: "Date" },
                 Token::U64(u64::MAX),
                 Token::StructEnd,
             ],
         );
         serde_test::assert_tokens(
-            &TestOption { time: None },
+            &TestOption { date: None },
             &[
                 Token::Struct {
                     name: "TestOption",
                     len: 1,
                 },
-                Token::Str("time"),
+                Token::Str("date"),
                 Token::None,
                 Token::StructEnd,
             ],
@@ -187,10 +187,10 @@ mod tests {
                     name: "TestOption",
                     len: 1,
                 },
-                Token::Str("time"),
-                Token::BorrowedStr("FileTime"),
+                Token::Str("date"),
+                Token::BorrowedStr("Date"),
             ],
-            r#"invalid type: string "FileTime", expected option"#,
+            r#"invalid type: string "Date", expected option"#,
         );
         serde_test::assert_de_tokens_error::<TestOption>(
             &[
@@ -198,11 +198,11 @@ mod tests {
                     name: "TestOption",
                     len: 1,
                 },
-                Token::Str("time"),
+                Token::Str("date"),
                 Token::Some,
-                Token::BorrowedStr("FileTime"),
+                Token::BorrowedStr("Date"),
             ],
-            r#"invalid type: string "FileTime", expected tuple struct FileTime"#,
+            r#"invalid type: string "Date", expected tuple struct Date"#,
         );
         serde_test::assert_de_tokens_error::<TestOption>(
             &[
@@ -210,9 +210,9 @@ mod tests {
                     name: "TestOption",
                     len: 1,
                 },
-                Token::Str("time"),
+                Token::Str("date"),
                 Token::Some,
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::NewtypeStruct { name: "Date" },
                 Token::Bool(bool::default()),
             ],
             "invalid type: boolean `false`, expected u64",
@@ -223,9 +223,9 @@ mod tests {
                     name: "TestOption",
                     len: 1,
                 },
-                Token::Str("time"),
+                Token::Str("date"),
                 Token::Some,
-                Token::NewtypeStruct { name: "FileTime" },
+                Token::NewtypeStruct { name: "Date" },
                 Token::I64(i64::MIN),
             ],
             "invalid value: integer `-9223372036854775808`, expected u64",
@@ -236,24 +236,24 @@ mod tests {
     fn serialize_json() {
         assert_eq!(
             serde_json::to_string(&Test {
-                time: FileTime::NT_TIME_EPOCH
+                date: Date::NT_TIME_EPOCH
             })
             .unwrap(),
-            r#"{"time":0}"#
+            r#"{"date":0}"#
         );
         assert_eq!(
             serde_json::to_string(&Test {
-                time: FileTime::UNIX_EPOCH
+                date: Date::UNIX_EPOCH
             })
             .unwrap(),
-            r#"{"time":116444736000000000}"#
+            r#"{"date":116444736000000000}"#
         );
         assert_eq!(
             serde_json::to_string(&Test {
-                time: FileTime::MAX
+                date: Date::MAX
             })
             .unwrap(),
-            r#"{"time":18446744073709551615}"#
+            r#"{"date":18446744073709551615}"#
         );
     }
 
@@ -261,38 +261,38 @@ mod tests {
     #[proptest]
     fn serialize_json_roundtrip(raw: u64) {
         let ft = Test {
-            time: FileTime::new(raw),
+            date: Date::new(raw),
         };
         let json = serde_json::to_string(&ft).unwrap();
-        prop_assert_eq!(json, format!(r#"{{"time":{raw}}}"#));
+        prop_assert_eq!(json, format!(r#"{{"date":{raw}}}"#));
     }
 
     #[test]
     fn serialize_optional_json() {
         assert_eq!(
             serde_json::to_string(&TestOption {
-                time: Some(FileTime::NT_TIME_EPOCH)
+                date: Some(Date::NT_TIME_EPOCH)
             })
             .unwrap(),
-            r#"{"time":0}"#
+            r#"{"date":0}"#
         );
         assert_eq!(
             serde_json::to_string(&TestOption {
-                time: Some(FileTime::UNIX_EPOCH)
+                date: Some(Date::UNIX_EPOCH)
             })
             .unwrap(),
-            r#"{"time":116444736000000000}"#
+            r#"{"date":116444736000000000}"#
         );
         assert_eq!(
             serde_json::to_string(&TestOption {
-                time: Some(FileTime::MAX)
+                date: Some(Date::MAX)
             })
             .unwrap(),
-            r#"{"time":18446744073709551615}"#
+            r#"{"date":18446744073709551615}"#
         );
         assert_eq!(
-            serde_json::to_string(&TestOption { time: None }).unwrap(),
-            r#"{"time":null}"#
+            serde_json::to_string(&TestOption { date: None }).unwrap(),
+            r#"{"date":null}"#
         );
     }
 
@@ -300,34 +300,34 @@ mod tests {
     #[proptest]
     fn serialize_optional_json_roundtrip(raw: Option<u64>) {
         let ft = TestOption {
-            time: raw.map(FileTime::new),
+            date: raw.map(Date::new),
         };
         let json = serde_json::to_string(&ft).unwrap();
         if let Some(r) = raw {
-            prop_assert_eq!(json, format!(r#"{{"time":{r}}}"#));
+            prop_assert_eq!(json, format!(r#"{{"date":{r}}}"#));
         } else {
-            prop_assert_eq!(json, r#"{"time":null}"#);
+            prop_assert_eq!(json, r#"{"date":null}"#);
         }
     }
 
     #[test]
     fn deserialize_json() {
         assert_eq!(
-            serde_json::from_str::<Test>(r#"{"time":0}"#).unwrap(),
+            serde_json::from_str::<Test>(r#"{"date":0}"#).unwrap(),
             Test {
-                time: FileTime::NT_TIME_EPOCH
+                date: Date::NT_TIME_EPOCH
             }
         );
         assert_eq!(
-            serde_json::from_str::<Test>(r#"{"time":116444736000000000}"#).unwrap(),
+            serde_json::from_str::<Test>(r#"{"date":116444736000000000}"#).unwrap(),
             Test {
-                time: FileTime::UNIX_EPOCH
+                date: Date::UNIX_EPOCH
             }
         );
         assert_eq!(
-            serde_json::from_str::<Test>(r#"{"time":18446744073709551615}"#).unwrap(),
+            serde_json::from_str::<Test>(r#"{"date":18446744073709551615}"#).unwrap(),
             Test {
-                time: FileTime::MAX
+                date: Date::MAX
             }
         );
     }
@@ -335,34 +335,34 @@ mod tests {
     #[cfg(feature = "std")]
     #[proptest]
     fn deserialize_json_roundtrip(raw: u64) {
-        let json = format!(r#"{{"time":{raw}}}"#);
+        let json = format!(r#"{{"date":{raw}}}"#);
         let ft = serde_json::from_str::<Test>(&json).unwrap();
-        prop_assert_eq!(ft.time, FileTime::new(raw));
+        prop_assert_eq!(ft.date, Date::new(raw));
     }
 
     #[test]
     fn deserialize_optional_json() {
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"time":0}"#).unwrap(),
+            serde_json::from_str::<TestOption>(r#"{"date":0}"#).unwrap(),
             TestOption {
-                time: Some(FileTime::NT_TIME_EPOCH)
+                date: Some(Date::NT_TIME_EPOCH)
             }
         );
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"time":116444736000000000}"#).unwrap(),
+            serde_json::from_str::<TestOption>(r#"{"date":116444736000000000}"#).unwrap(),
             TestOption {
-                time: Some(FileTime::UNIX_EPOCH)
+                date: Some(Date::UNIX_EPOCH)
             }
         );
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"time":18446744073709551615}"#).unwrap(),
+            serde_json::from_str::<TestOption>(r#"{"date":18446744073709551615}"#).unwrap(),
             TestOption {
-                time: Some(FileTime::MAX)
+                date: Some(Date::MAX)
             }
         );
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"time":null}"#).unwrap(),
-            TestOption { time: None }
+            serde_json::from_str::<TestOption>(r#"{"date":null}"#).unwrap(),
+            TestOption { date: None }
         );
     }
 
@@ -370,11 +370,11 @@ mod tests {
     #[proptest]
     fn deserialize_optional_json_roundtrip(raw: Option<u64>) {
         let json = if let Some(r) = raw {
-            format!(r#"{{"time":{r}}}"#)
+            format!(r#"{{"date":{r}}}"#)
         } else {
-            r#"{"time":null}"#.into()
+            r#"{"date":null}"#.into()
         };
         let ft = serde_json::from_str::<TestOption>(&json).unwrap();
-        prop_assert_eq!(ft.time, raw.map(FileTime::new));
+        prop_assert_eq!(ft.date, raw.map(Date::new));
     }
 }
