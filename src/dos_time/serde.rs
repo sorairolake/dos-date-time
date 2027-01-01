@@ -35,7 +35,6 @@ mod tests {
                     len: 1,
                 },
                 Token::Str("time"),
-                Token::NewtypeStruct { name: "Time" },
                 Token::U16(u16::MIN),
                 Token::StructEnd,
             ],
@@ -50,7 +49,6 @@ mod tests {
                     len: 1,
                 },
                 Token::Str("time"),
-                Token::NewtypeStruct { name: "Time" },
                 Token::U16(0b1011_1111_0111_1101),
                 Token::StructEnd,
             ],
@@ -68,7 +66,7 @@ mod tests {
                 Token::Str("time"),
                 Token::BorrowedStr("Time"),
             ],
-            r#"invalid type: string "Time", expected tuple struct Time"#,
+            r#"invalid type: string "Time", expected u16"#,
         );
         serde_test::assert_de_tokens_error::<Test>(
             &[
@@ -77,7 +75,6 @@ mod tests {
                     len: 1,
                 },
                 Token::Str("time"),
-                Token::NewtypeStruct { name: "Time" },
                 Token::Bool(bool::default()),
             ],
             "invalid type: boolean `false`, expected u16",
@@ -89,7 +86,6 @@ mod tests {
                     len: 1,
                 },
                 Token::Str("time"),
-                Token::NewtypeStruct { name: "Time" },
                 Token::I16(i16::MIN),
             ],
             "invalid value: integer `-32768`, expected u16",
@@ -109,7 +105,6 @@ mod tests {
                 },
                 Token::Str("time"),
                 Token::Some,
-                Token::NewtypeStruct { name: "Time" },
                 Token::U16(u16::MIN),
                 Token::StructEnd,
             ],
@@ -125,7 +120,6 @@ mod tests {
                 },
                 Token::Str("time"),
                 Token::Some,
-                Token::NewtypeStruct { name: "Time" },
                 Token::U16(0b1011_1111_0111_1101),
                 Token::StructEnd,
             ],
@@ -167,7 +161,7 @@ mod tests {
                 Token::Some,
                 Token::BorrowedStr("Time"),
             ],
-            r#"invalid type: string "Time", expected tuple struct Time"#,
+            r#"invalid type: string "Time", expected u16"#,
         );
         serde_test::assert_de_tokens_error::<TestOption>(
             &[
@@ -177,7 +171,6 @@ mod tests {
                 },
                 Token::Str("time"),
                 Token::Some,
-                Token::NewtypeStruct { name: "Time" },
                 Token::Bool(bool::default()),
             ],
             "invalid type: boolean `false`, expected u16",
@@ -190,7 +183,6 @@ mod tests {
                 },
                 Token::Str("time"),
                 Token::Some,
-                Token::NewtypeStruct { name: "Time" },
                 Token::I16(i16::MIN),
             ],
             "invalid value: integer `-32768`, expected u16",
