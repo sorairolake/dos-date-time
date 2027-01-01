@@ -196,15 +196,10 @@ mod tests {
             Date::try_from(date!(1979-12-31)).unwrap_err(),
             DateRangeErrorKind::Negative.into()
         );
-        assert_eq!(
-            Date::try_from(date!(1979-12-31)).unwrap_err(),
-            DateRangeErrorKind::Negative.into()
-        );
     }
 
     #[test]
     fn try_from_time_date_to_date() {
-        assert_eq!(Date::try_from(date!(1980-01-01)).unwrap(), Date::MIN);
         assert_eq!(Date::try_from(date!(1980-01-01)).unwrap(), Date::MIN);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
@@ -216,7 +211,6 @@ mod tests {
             Date::try_from(date!(2018-11-17)).unwrap(),
             Date::new(0b0100_1101_0111_0001).unwrap()
         );
-        assert_eq!(Date::try_from(date!(2107-12-31)).unwrap(), Date::MAX);
         assert_eq!(Date::try_from(date!(2107-12-31)).unwrap(), Date::MAX);
     }
 
@@ -235,16 +229,11 @@ mod tests {
             Date::try_from(civil::date(1979, 12, 31)).unwrap_err(),
             DateRangeErrorKind::Negative.into()
         );
-        assert_eq!(
-            Date::try_from(civil::date(1979, 12, 31)).unwrap_err(),
-            DateRangeErrorKind::Negative.into()
-        );
     }
 
     #[cfg(feature = "jiff")]
     #[test]
     fn try_from_jiff_civil_date_to_date() {
-        assert_eq!(Date::try_from(civil::date(1980, 1, 1)).unwrap(), Date::MIN);
         assert_eq!(Date::try_from(civil::date(1980, 1, 1)).unwrap(), Date::MIN);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
@@ -255,10 +244,6 @@ mod tests {
         assert_eq!(
             Date::try_from(civil::date(2018, 11, 17)).unwrap(),
             Date::new(0b0100_1101_0111_0001).unwrap()
-        );
-        assert_eq!(
-            Date::try_from(civil::date(2107, 12, 31)).unwrap(),
-            Date::MAX
         );
         assert_eq!(
             Date::try_from(civil::date(2107, 12, 31)).unwrap(),
