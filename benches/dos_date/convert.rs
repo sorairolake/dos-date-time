@@ -8,6 +8,11 @@ use jiff::civil;
 use test::Bencher;
 
 #[bench]
+fn try_from_u16_to_date(b: &mut Bencher) {
+    b.iter(|| Date::try_from(0b0000_0000_0010_0001).unwrap());
+}
+
+#[bench]
 fn try_from_time_date_to_date(b: &mut Bencher) {
     let date = date!(1980-01-01);
     b.iter(|| Date::try_from(date).unwrap());
