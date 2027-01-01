@@ -322,15 +322,10 @@ mod tests {
             Date::from_date(date!(1979-12-31)).unwrap_err(),
             DateRangeErrorKind::Negative.into()
         );
-        assert_eq!(
-            Date::from_date(date!(1979-12-31)).unwrap_err(),
-            DateRangeErrorKind::Negative.into()
-        );
     }
 
     #[test]
     fn from_date() {
-        assert_eq!(Date::from_date(date!(1980-01-01)).unwrap(), Date::MIN);
         assert_eq!(Date::from_date(date!(1980-01-01)).unwrap(), Date::MIN);
         // <https://devblogs.microsoft.com/oldnewthing/20030905-02/?p=42653>.
         assert_eq!(
@@ -342,7 +337,6 @@ mod tests {
             Date::from_date(date!(2018-11-17)).unwrap(),
             Date::new(0b0100_1101_0111_0001).unwrap()
         );
-        assert_eq!(Date::from_date(date!(2107-12-31)).unwrap(), Date::MAX);
         assert_eq!(Date::from_date(date!(2107-12-31)).unwrap(), Date::MAX);
     }
 
