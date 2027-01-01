@@ -8,6 +8,15 @@
 use jiff::civil;
 
 use super::Time;
+use crate::error::InvalidTimeError;
+
+impl TryFrom<u16> for Time {
+    type Error = InvalidTimeError;
+
+    fn try_from(time: u16) -> Result<Self, Self::Error> {
+        Self::new(time).ok_or(InvalidTimeError)
+    }
+}
 
 impl From<time::Time> for Time {
     /// Converts a [`time::Time`] to a `Time`.
@@ -138,6 +147,31 @@ mod tests {
     use time::macros::time;
 
     use super::*;
+
+    #[test]
+    fn try_from_u16_to_time() {
+        assert_eq!(Time::try_from(u16::MIN).unwrap(), Time::MIN);
+        assert_eq!(Time::try_from(0b1011_1111_0111_1101).unwrap(), Time::MAX);
+    }
+
+    #[test]
+    fn try_from_u16_to_time_with_invalid_time() {
+        // The DoubleSeconds field is 30.
+        assert_eq!(
+            Time::try_from(0b0000_0000_0001_1110).unwrap_err(),
+            InvalidTimeError
+        );
+        // The Minute field is 60.
+        assert_eq!(
+            Time::try_from(0b0000_0111_1000_0000).unwrap_err(),
+            InvalidTimeError
+        );
+        // The Hour field is 24.
+        assert_eq!(
+            Time::try_from(0b1100_0000_0000_0000).unwrap_err(),
+            InvalidTimeError
+        );
+    }
 
     #[test]
     fn from_time_time_to_time() {
