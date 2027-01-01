@@ -14,7 +14,7 @@ impl TryFrom<u16> for Date {
     type Error = InvalidDateError;
 
     fn try_from(date: u16) -> Result<Self, Self::Error> {
-        Self::new(date).ok_or(Self::Error)
+        Self::new(date).ok_or(InvalidDateError)
     }
 }
 
