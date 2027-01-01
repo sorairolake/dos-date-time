@@ -71,6 +71,18 @@ impl fmt::Display for DateRangeErrorKind {
     }
 }
 
+/// The error type indicating that a [`Date`](crate::Date) was invalid.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct InvalidDateError;
+
+impl fmt::Display for InvalidDateError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "MS-DOS date is invalid")
+    }
+}
+
+impl Error for InvalidDateError {}
+
 #[cfg(test)]
 mod tests {
     use super::*;
