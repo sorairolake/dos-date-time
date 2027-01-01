@@ -16,6 +16,13 @@ project adheres to https://semver.org/[Semantic Versioning].
 
 == {compare-url}/v0.3.0\...HEAD[Unreleased]
 
+=== Added
+
+* Add `InvalidDateError` ({pull-request-url}/240[#240])
+* Add `InvalidTimeError` ({pull-request-url}/240[#240])
+* Implement `TryFrom<u16>` for `Date` ({pull-request-url}/240[#240])
+* Implement `TryFrom<u16>` for `Time` ({pull-request-url}/240[#240])
+
 === Changed
 
 * Bump `jiff` to 1.0.0 ({pull-request-url}/167[#167])
