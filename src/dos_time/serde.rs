@@ -26,9 +26,7 @@ mod tests {
     #[test]
     fn serde() {
         serde_test::assert_tokens(
-            &Test {
-                time: Time::MIN,
-            },
+            &Test { time: Time::MIN },
             &[
                 Token::Struct {
                     name: "Test",
@@ -40,9 +38,7 @@ mod tests {
             ],
         );
         serde_test::assert_tokens(
-            &Test {
-                time: Time::MAX,
-            },
+            &Test { time: Time::MAX },
             &[
                 Token::Struct {
                     name: "Test",
@@ -89,6 +85,17 @@ mod tests {
                 Token::I16(i16::MIN),
             ],
             "invalid value: integer `-32768`, expected u16",
+        );
+        serde_test::assert_de_tokens_error::<Test>(
+            &[
+                Token::Struct {
+                    name: "Test",
+                    len: 1,
+                },
+                Token::Str("time"),
+                Token::U16(u16::MAX),
+            ],
+            "MS-DOS time is invalid",
         );
     }
 
@@ -187,22 +194,28 @@ mod tests {
             ],
             "invalid value: integer `-32768`, expected u16",
         );
+        serde_test::assert_de_tokens_error::<TestOption>(
+            &[
+                Token::Struct {
+                    name: "TestOption",
+                    len: 1,
+                },
+                Token::Str("time"),
+                Token::Some,
+                Token::U16(u16::MAX),
+            ],
+            "MS-DOS time is invalid",
+        );
     }
 
     #[test]
     fn serialize_json() {
         assert_eq!(
-            serde_json::to_string(&Test {
-                time: Time::MIN
-            })
-            .unwrap(),
+            serde_json::to_string(&Test { time: Time::MIN }).unwrap(),
             r#"{"time":0}"#
         );
         assert_eq!(
-            serde_json::to_string(&Test {
-                time: Time::MAX
-            })
-            .unwrap(),
+            serde_json::to_string(&Test { time: Time::MAX }).unwrap(),
             r#"{"time":49021}"#
         );
     }
@@ -233,16 +246,17 @@ mod tests {
     fn deserialize_json() {
         assert_eq!(
             serde_json::from_str::<Test>(r#"{"time":0}"#).unwrap(),
-            Test {
-                time: Time::MIN
-            }
+            Test { time: Time::MIN }
         );
         assert_eq!(
             serde_json::from_str::<Test>(r#"{"time":49021}"#).unwrap(),
-            Test {
-                time: Time::MAX
-            }
+            Test { time: Time::MAX }
         );
+    }
+
+    #[test]
+    fn deserialize_json_error() {
+        assert_eq!(serde_json::from_str::<Test>(r#"{"time":65535}"#).is_err());
     }
 
     #[test]
@@ -263,5 +277,10 @@ mod tests {
             serde_json::from_str::<TestOption>(r#"{"time":null}"#).unwrap(),
             TestOption { time: None }
         );
+    }
+
+    #[test]
+    fn deserialize_optional_json_error() {
+        assert_eq!(serde_json::from_str::<TestOption>(r#"{"time":65535}"#).is_err());
     }
 }
