@@ -21,8 +21,8 @@ mod tests {
     #[test]
     fn deserialize_error() {
         serde_test::assert_de_tokens_error::<Date>(
-            &[Token::BorrowedStr("Date")],
-            r#"invalid type: string "Date", expected u16"#,
+            &[Token::NewtypeStruct { name: "Date" }],
+            r#"invalid type: newtype struct, expected u16"#,
         );
         serde_test::assert_de_tokens_error::<Date>(
             &[Token::Bool(bool::default())],
@@ -54,12 +54,12 @@ mod tests {
     #[test]
     fn deserialize_optional_error() {
         serde_test::assert_de_tokens_error::<Option<Date>>(
-            &[Token::BorrowedStr("Date")],
-            r#"invalid type: string "Date", expected option"#,
+            &[Token::NewtypeStruct { name: "Date" }],
+            r#"invalid type: newtype struct, expected option"#,
         );
         serde_test::assert_de_tokens_error::<Option<Date>>(
-            &[Token::Some, Token::BorrowedStr("Date")],
-            r#"invalid type: string "Date", expected u16"#,
+            &[Token::Some, Token::NewtypeStruct { name: "Date" }],
+            r#"invalid type: newtype struct, expected u16"#,
         );
         serde_test::assert_de_tokens_error::<Option<Date>>(
             &[Token::Some, Token::Bool(bool::default())],
