@@ -8,93 +8,34 @@
 
 #[cfg(test)]
 mod tests {
-    use serde::{Deserialize, Serialize};
+    use alloc::string::ToString;
+
     use serde_test::Token;
 
     use super::super::Date;
 
-    #[derive(Debug, Deserialize, Eq, PartialEq, Serialize)]
-    struct Test {
-        date: Date,
-    }
-
-    #[derive(Debug, Deserialize, Eq, PartialEq, Serialize)]
-    struct TestOption {
-        date: Option<Date>,
-    }
-
     #[test]
     fn serde() {
-        serde_test::assert_tokens(
-            &Test { date: Date::MIN },
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::U16(0b0000_0000_0010_0001),
-                Token::StructEnd,
-            ],
-        );
-        serde_test::assert_tokens(
-            &Test { date: Date::MAX },
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::U16(0b1111_1111_1001_1111),
-                Token::StructEnd,
-            ],
-        );
+        serde_test::assert_tokens(&Date::MIN, &[Token::U16(0b0000_0000_0010_0001)]);
+        serde_test::assert_tokens(&Date::MAX, &[Token::U16(0b1111_1111_1001_1111)]);
     }
 
     #[test]
     fn deserialize_error() {
-        serde_test::assert_de_tokens_error::<Test>(
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::BorrowedStr("Date"),
-            ],
-            r#"invalid type: string "Date", expected u16"#,
+        serde_test::assert_de_tokens_error::<Date>(
+            &[Token::NewtypeStruct { name: "Date" }],
+            r#"invalid type: newtype struct, expected u16"#,
         );
-        serde_test::assert_de_tokens_error::<Test>(
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::Bool(bool::default()),
-            ],
+        serde_test::assert_de_tokens_error::<Date>(
+            &[Token::Bool(bool::default())],
             "invalid type: boolean `false`, expected u16",
         );
-        serde_test::assert_de_tokens_error::<Test>(
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::I16(i16::MIN),
-            ],
+        serde_test::assert_de_tokens_error::<Date>(
+            &[Token::I16(i16::MIN)],
             "invalid value: integer `-32768`, expected u16",
         );
-        serde_test::assert_de_tokens_error::<Test>(
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::U16(u16::MAX),
-            ],
+        serde_test::assert_de_tokens_error::<Date>(
+            &[Token::U16(u16::MAX)],
             "MS-DOS date is invalid",
         );
     }
@@ -102,185 +43,86 @@ mod tests {
     #[test]
     fn serde_optional() {
         serde_test::assert_tokens(
-            &TestOption {
-                date: Some(Date::MIN),
-            },
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::Some,
-                Token::U16(0b0000_0000_0010_0001),
-                Token::StructEnd,
-            ],
+            &Some(Date::MIN),
+            &[Token::Some, Token::U16(0b0000_0000_0010_0001)],
         );
         serde_test::assert_tokens(
-            &TestOption {
-                date: Some(Date::MAX),
-            },
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::Some,
-                Token::U16(0b1111_1111_1001_1111),
-                Token::StructEnd,
-            ],
+            &Some(Date::MAX),
+            &[Token::Some, Token::U16(0b1111_1111_1001_1111)],
         );
-        serde_test::assert_tokens(
-            &TestOption { date: None },
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::None,
-                Token::StructEnd,
-            ],
-        );
+        serde_test::assert_tokens(&None::<Date>, &[Token::None]);
     }
 
     #[test]
     fn deserialize_optional_error() {
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::BorrowedStr("Date"),
-            ],
-            r#"invalid type: string "Date", expected option"#,
+        serde_test::assert_de_tokens_error::<Option<Date>>(
+            &[Token::NewtypeStruct { name: "Date" }],
+            r#"invalid type: newtype struct, expected option"#,
         );
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::Some,
-                Token::BorrowedStr("Date"),
-            ],
-            r#"invalid type: string "Date", expected u16"#,
+        serde_test::assert_de_tokens_error::<Option<Date>>(
+            &[Token::Some, Token::NewtypeStruct { name: "Date" }],
+            r#"invalid type: newtype struct, expected u16"#,
         );
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::Some,
-                Token::Bool(bool::default()),
-            ],
+        serde_test::assert_de_tokens_error::<Option<Date>>(
+            &[Token::Some, Token::Bool(bool::default())],
             "invalid type: boolean `false`, expected u16",
         );
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::Some,
-                Token::I16(i16::MIN),
-            ],
+        serde_test::assert_de_tokens_error::<Option<Date>>(
+            &[Token::Some, Token::I16(i16::MIN)],
             "invalid value: integer `-32768`, expected u16",
         );
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("date"),
-                Token::Some,
-                Token::U16(u16::MAX),
-            ],
+        serde_test::assert_de_tokens_error::<Option<Date>>(
+            &[Token::Some, Token::U16(u16::MAX)],
             "MS-DOS date is invalid",
         );
     }
 
     #[test]
     fn serialize_json() {
-        assert_eq!(
-            serde_json::to_string(&Test { date: Date::MIN }).unwrap(),
-            r#"{"date":33}"#
-        );
-        assert_eq!(
-            serde_json::to_string(&Test { date: Date::MAX }).unwrap(),
-            r#"{"date":65439}"#
-        );
+        assert_eq!(serde_json::to_string(&Date::MIN).unwrap(), "33");
+        assert_eq!(serde_json::to_string(&Date::MAX).unwrap(), "65439");
     }
 
     #[test]
     fn serialize_optional_json() {
-        assert_eq!(
-            serde_json::to_string(&TestOption {
-                date: Some(Date::MIN)
-            })
-            .unwrap(),
-            r#"{"date":33}"#
-        );
-        assert_eq!(
-            serde_json::to_string(&TestOption {
-                date: Some(Date::MAX)
-            })
-            .unwrap(),
-            r#"{"date":65439}"#
-        );
-        assert_eq!(
-            serde_json::to_string(&TestOption { date: None }).unwrap(),
-            r#"{"date":null}"#
-        );
+        assert_eq!(serde_json::to_string(&Some(Date::MIN)).unwrap(), "33");
+        assert_eq!(serde_json::to_string(&Some(Date::MAX)).unwrap(), "65439");
+        assert_eq!(serde_json::to_string(&None::<Date>).unwrap(), "null");
     }
 
     #[test]
     fn deserialize_json() {
-        assert_eq!(
-            serde_json::from_str::<Test>(r#"{"date":33}"#).unwrap(),
-            Test { date: Date::MIN }
-        );
-        assert_eq!(
-            serde_json::from_str::<Test>(r#"{"date":65439}"#).unwrap(),
-            Test { date: Date::MAX }
-        );
+        assert_eq!(serde_json::from_str::<Date>("33").unwrap(), Date::MIN);
+        assert_eq!(serde_json::from_str::<Date>("65439").unwrap(), Date::MAX);
     }
 
     #[test]
     fn deserialize_json_error() {
-        assert!(serde_json::from_str::<Test>(r#"{"date":65535}"#).is_err());
+        let err = serde_json::from_str::<Date>("65535").unwrap_err();
+        assert!(err.is_data());
+        assert!(err.to_string().contains("MS-DOS date is invalid"));
     }
 
     #[test]
     fn deserialize_optional_json() {
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"date":33}"#).unwrap(),
-            TestOption {
-                date: Some(Date::MIN)
-            }
+            serde_json::from_str::<Option<Date>>("33").unwrap(),
+            Some(Date::MIN)
         );
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"date":65439}"#).unwrap(),
-            TestOption {
-                date: Some(Date::MAX)
-            }
+            serde_json::from_str::<Option<Date>>("65439").unwrap(),
+            Some(Date::MAX)
         );
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"date":null}"#).unwrap(),
-            TestOption { date: None }
+            serde_json::from_str::<Option<Date>>("null").unwrap(),
+            None::<Date>
         );
     }
 
     #[test]
     fn deserialize_optional_json_error() {
-        assert!(serde_json::from_str::<TestOption>(r#"{"date":65535}"#).is_err());
+        let err = serde_json::from_str::<Option<Date>>("65535").unwrap_err();
+        assert!(err.is_data());
+        assert!(err.to_string().contains("MS-DOS date is invalid"));
     }
 }

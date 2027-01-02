@@ -8,279 +8,118 @@
 
 #[cfg(test)]
 mod tests {
-    use serde::{Deserialize, Serialize};
+    use alloc::string::ToString;
+
     use serde_test::Token;
 
     use super::super::Time;
 
-    #[derive(Debug, Deserialize, Eq, PartialEq, Serialize)]
-    struct Test {
-        time: Time,
-    }
-
-    #[derive(Debug, Deserialize, Eq, PartialEq, Serialize)]
-    struct TestOption {
-        time: Option<Time>,
-    }
-
     #[test]
     fn serde() {
-        serde_test::assert_tokens(
-            &Test { time: Time::MIN },
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::U16(u16::MIN),
-                Token::StructEnd,
-            ],
-        );
-        serde_test::assert_tokens(
-            &Test { time: Time::MAX },
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::U16(0b1011_1111_0111_1101),
-                Token::StructEnd,
-            ],
-        );
+        serde_test::assert_tokens(&Time::MIN, &[Token::U16(u16::MIN)]);
+        serde_test::assert_tokens(&Time::MAX, &[Token::U16(0b1011_1111_0111_1101)]);
     }
 
     #[test]
     fn deserialize_error() {
-        serde_test::assert_de_tokens_error::<Test>(
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::BorrowedStr("Time"),
-            ],
-            r#"invalid type: string "Time", expected u16"#,
+        serde_test::assert_de_tokens_error::<Time>(
+            &[Token::NewtypeStruct { name: "Time" }],
+            r#"invalid type: newtype struct, expected u16"#,
         );
-        serde_test::assert_de_tokens_error::<Test>(
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::Bool(bool::default()),
-            ],
+        serde_test::assert_de_tokens_error::<Time>(
+            &[Token::Bool(bool::default())],
             "invalid type: boolean `false`, expected u16",
         );
-        serde_test::assert_de_tokens_error::<Test>(
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::I16(i16::MIN),
-            ],
+        serde_test::assert_de_tokens_error::<Time>(
+            &[Token::I16(i16::MIN)],
             "invalid value: integer `-32768`, expected u16",
         );
-        serde_test::assert_de_tokens_error::<Test>(
-            &[
-                Token::Struct {
-                    name: "Test",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::U16(u16::MAX),
-            ],
+        serde_test::assert_de_tokens_error::<Time>(
+            &[Token::U16(u16::MAX)],
             "MS-DOS time is invalid",
         );
     }
 
     #[test]
     fn serde_optional() {
+        serde_test::assert_tokens(&Some(Time::MIN), &[Token::Some, Token::U16(u16::MIN)]);
         serde_test::assert_tokens(
-            &TestOption {
-                time: Some(Time::MIN),
-            },
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::Some,
-                Token::U16(u16::MIN),
-                Token::StructEnd,
-            ],
+            &Some(Time::MAX),
+            &[Token::Some, Token::U16(0b1011_1111_0111_1101)],
         );
-        serde_test::assert_tokens(
-            &TestOption {
-                time: Some(Time::MAX),
-            },
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::Some,
-                Token::U16(0b1011_1111_0111_1101),
-                Token::StructEnd,
-            ],
-        );
-        serde_test::assert_tokens(
-            &TestOption { time: None },
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::None,
-                Token::StructEnd,
-            ],
-        );
+        serde_test::assert_tokens(&None::<Time>, &[Token::None]);
     }
 
     #[test]
     fn deserialize_optional_error() {
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::BorrowedStr("Time"),
-            ],
-            r#"invalid type: string "Time", expected option"#,
+        serde_test::assert_de_tokens_error::<Option<Time>>(
+            &[Token::NewtypeStruct { name: "Time" }],
+            r#"invalid type: newtype struct, expected option"#,
         );
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::Some,
-                Token::BorrowedStr("Time"),
-            ],
-            r#"invalid type: string "Time", expected u16"#,
+        serde_test::assert_de_tokens_error::<Option<Time>>(
+            &[Token::Some, Token::NewtypeStruct { name: "Time" }],
+            r#"invalid type: newtype struct, expected u16"#,
         );
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::Some,
-                Token::Bool(bool::default()),
-            ],
+        serde_test::assert_de_tokens_error::<Option<Time>>(
+            &[Token::Some, Token::Bool(bool::default())],
             "invalid type: boolean `false`, expected u16",
         );
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::Some,
-                Token::I16(i16::MIN),
-            ],
+        serde_test::assert_de_tokens_error::<Option<Time>>(
+            &[Token::Some, Token::I16(i16::MIN)],
             "invalid value: integer `-32768`, expected u16",
         );
-        serde_test::assert_de_tokens_error::<TestOption>(
-            &[
-                Token::Struct {
-                    name: "TestOption",
-                    len: 1,
-                },
-                Token::Str("time"),
-                Token::Some,
-                Token::U16(u16::MAX),
-            ],
+        serde_test::assert_de_tokens_error::<Option<Time>>(
+            &[Token::Some, Token::U16(u16::MAX)],
             "MS-DOS time is invalid",
         );
     }
 
     #[test]
     fn serialize_json() {
-        assert_eq!(
-            serde_json::to_string(&Test { time: Time::MIN }).unwrap(),
-            r#"{"time":0}"#
-        );
-        assert_eq!(
-            serde_json::to_string(&Test { time: Time::MAX }).unwrap(),
-            r#"{"time":49021}"#
-        );
+        assert_eq!(serde_json::to_string(&Time::MIN).unwrap(), "0");
+        assert_eq!(serde_json::to_string(&Time::MAX).unwrap(), "49021");
     }
 
     #[test]
     fn serialize_optional_json() {
-        assert_eq!(
-            serde_json::to_string(&TestOption {
-                time: Some(Time::MIN)
-            })
-            .unwrap(),
-            r#"{"time":0}"#
-        );
-        assert_eq!(
-            serde_json::to_string(&TestOption {
-                time: Some(Time::MAX)
-            })
-            .unwrap(),
-            r#"{"time":49021}"#
-        );
-        assert_eq!(
-            serde_json::to_string(&TestOption { time: None }).unwrap(),
-            r#"{"time":null}"#
-        );
+        assert_eq!(serde_json::to_string(&Some(Time::MIN)).unwrap(), "0");
+        assert_eq!(serde_json::to_string(&Some(Time::MAX)).unwrap(), "49021");
+        assert_eq!(serde_json::to_string(&None::<Time>).unwrap(), "null");
     }
 
     #[test]
     fn deserialize_json() {
-        assert_eq!(
-            serde_json::from_str::<Test>(r#"{"time":0}"#).unwrap(),
-            Test { time: Time::MIN }
-        );
-        assert_eq!(
-            serde_json::from_str::<Test>(r#"{"time":49021}"#).unwrap(),
-            Test { time: Time::MAX }
-        );
+        assert_eq!(serde_json::from_str::<Time>("0").unwrap(), Time::MIN);
+        assert_eq!(serde_json::from_str::<Time>("49021").unwrap(), Time::MAX);
     }
 
     #[test]
     fn deserialize_json_error() {
-        assert!(serde_json::from_str::<Test>(r#"{"time":65535}"#).is_err());
+        let err = serde_json::from_str::<Time>("65535").unwrap_err();
+        assert!(err.is_data());
+        assert!(err.to_string().contains("MS-DOS time is invalid"));
     }
 
     #[test]
     fn deserialize_optional_json() {
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"time":0}"#).unwrap(),
-            TestOption {
-                time: Some(Time::MIN)
-            }
+            serde_json::from_str::<Option<Time>>("0").unwrap(),
+            Some(Time::MIN)
         );
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"time":49021}"#).unwrap(),
-            TestOption {
-                time: Some(Time::MAX)
-            }
+            serde_json::from_str::<Option<Time>>("49021").unwrap(),
+            Some(Time::MAX)
         );
         assert_eq!(
-            serde_json::from_str::<TestOption>(r#"{"time":null}"#).unwrap(),
-            TestOption { time: None }
+            serde_json::from_str::<Option<Time>>("null").unwrap(),
+            None::<Time>
         );
     }
 
     #[test]
     fn deserialize_optional_json_error() {
-        assert!(serde_json::from_str::<TestOption>(r#"{"time":65535}"#).is_err());
+        let err = serde_json::from_str::<Option<Time>>("65535").unwrap_err();
+        assert!(err.is_data());
+        assert!(err.to_string().contains("MS-DOS time is invalid"));
     }
 }
