@@ -82,6 +82,8 @@ pub mod error;
 
 #[cfg(feature = "jiff")]
 pub use jiff;
+#[cfg(feature = "serde")]
+pub use serde;
 pub use time;
 
 pub use crate::{dos_date::Date, dos_date_time::DateTime, dos_time::Time};

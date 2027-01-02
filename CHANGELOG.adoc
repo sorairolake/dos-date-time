@@ -22,6 +22,7 @@ project adheres to https://semver.org/[Semantic Versioning].
 * Add `InvalidTimeError` ({pull-request-url}/240[#240])
 * Implement `TryFrom<u16>` for `Date` ({pull-request-url}/240[#240])
 * Implement `TryFrom<u16>` for `Time` ({pull-request-url}/240[#240])
+* Add Serde support ({pull-request-url}/242[#242])
 
 === Changed
 

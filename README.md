@@ -32,6 +32,10 @@ cargo add dos-date-time
 
 Enables the [`jiff`] crate.
 
+#### `serde`
+
+Enables the [`serde`] crate.
+
 #### `std`
 
 Enables features that depend on the standard library. This is enabled by
@@ -90,6 +94,7 @@ licensing information.
 [FAT]: https://en.wikipedia.org/wiki/File_Allocation_Table
 [ZIP]: https://en.wikipedia.org/wiki/ZIP_(file_format)
 [`jiff`]: https://crates.io/crates/jiff
+[`serde`]: https://serde.rs/
 [examples]: examples
 [CHANGELOG.adoc]: CHANGELOG.adoc
 [CONTRIBUTING.adoc]: CONTRIBUTING.adoc

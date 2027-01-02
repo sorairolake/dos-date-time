@@ -10,7 +10,13 @@ mod cmp;
 mod consts;
 mod convert;
 mod fmt;
+#[cfg(feature = "serde")]
+mod serde;
 
+#[cfg(feature = "serde")]
+use ::serde::{Deserialize, Serialize};
+
+#[cfg_attr(feature = "serde", expect(clippy::unsafe_derive_deserialize))]
 /// `Time` is a type that represents the [MS-DOS time].
 ///
 /// This is a packed 16-bit unsigned integer value.
@@ -35,6 +41,8 @@ mod fmt;
 /// [format specification]: https://formats.kaitai.io/dos_datetime/
 /// [Kaitai Struct]: https://kaitai.io/
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+#[cfg_attr(feature = "serde", serde(try_from = "u16", into = "u16"))]
 #[repr(transparent)]
 pub struct Time(u16);
 

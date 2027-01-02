@@ -10,11 +10,17 @@ mod cmp;
 mod consts;
 mod convert;
 mod fmt;
+#[cfg(feature = "serde")]
+mod serde;
 
 use core::num::NonZero;
 
+#[cfg(feature = "serde")]
+use ::serde::{Deserialize, Serialize};
+
 use crate::error::{DateRangeError, DateRangeErrorKind};
 
+#[cfg_attr(feature = "serde", expect(clippy::unsafe_derive_deserialize))]
 /// `Date` is a type that represents the [MS-DOS date].
 ///
 /// This is a packed 16-bit unsigned integer value.
@@ -43,6 +49,8 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 /// [Kaitai Struct]: https://kaitai.io/
 /// [null pointer optimization]: core::option#representation
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+#[cfg_attr(feature = "serde", serde(try_from = "u16", into = "u16"))]
 #[repr(transparent)]
 pub struct Date(NonZero<u16>);
 
