@@ -8,6 +8,8 @@
 
 #[cfg(test)]
 mod tests {
+    use alloc::string::ToString;
+
     use serde_test::Token;
 
     use super::super::Time;
@@ -93,7 +95,9 @@ mod tests {
 
     #[test]
     fn deserialize_json_error() {
-        assert!(serde_json::from_str::<Time>("65535").is_err());
+        let err = serde_json::from_str::<Time>("65535").unwrap_err();
+        assert!(err.is_data());
+        assert!(err.to_string().contains("MS-DOS time is invalid"));
     }
 
     #[test]
@@ -114,6 +118,8 @@ mod tests {
 
     #[test]
     fn deserialize_optional_json_error() {
-        assert!(serde_json::from_str::<Option<Time>>("65535").is_err());
+        let err = serde_json::from_str::<Option<Time>>("65535").unwrap_err();
+        assert!(err.is_data());
+        assert!(err.to_string().contains("MS-DOS time is invalid"));
     }
 }
