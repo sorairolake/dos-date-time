@@ -50,8 +50,8 @@ use crate::error::{DateRangeError, DateRangeErrorKind};
 /// [null pointer optimization]: core::option#representation
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
-#[cfg_attr(feature = "serde", serde(try_from = "u16", into = "u16"))]
 #[repr(transparent)]
+#[cfg_attr(feature = "serde", serde(try_from = "u16", into = "u16"))]
 pub struct Date(NonZero<u16>);
 
 impl Date {
