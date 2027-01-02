@@ -8,6 +8,8 @@
 
 #[cfg(test)]
 mod tests {
+    use alloc::string::ToString;
+
     use serde_test::Token;
 
     use super::super::Date;
