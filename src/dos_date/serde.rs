@@ -180,7 +180,7 @@ mod tests {
                 Token::Some,
                 Token::Bool(bool::default()),
             ],
-            "MS-DOS date is invalid",
+            "invalid type: boolean `false`, expected u16",
         );
         serde_test::assert_de_tokens_error::<TestOption>(
             &[
@@ -204,7 +204,7 @@ mod tests {
                 Token::Some,
                 Token::U16(u16::MAX),
             ],
-            "invalid value: integer `-32768`, expected u16",
+            "MS-DOS date is invalid",
         );
     }
 
