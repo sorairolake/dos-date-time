@@ -96,7 +96,9 @@ mod tests {
 
     #[test]
     fn deserialize_json_error() {
-        assert!(serde_json::from_str::<Date>("65535").is_err());
+        let err = serde_json::from_str::<Date>("65535").unwrap_err();
+        assert!(err.is_data());
+        assert!(err.to_string().contains("MS-DOS date is invalid"));
     }
 
     #[test]
@@ -117,6 +119,8 @@ mod tests {
 
     #[test]
     fn deserialize_optional_json_error() {
-        assert!(serde_json::from_str::<Option<Date>>("65535").is_err());
+        let err = serde_json::from_str::<Option<Date>>("65535").unwrap_err();
+        assert!(err.is_data());
+        assert!(err.to_string().contains("MS-DOS date is invalid"));
     }
 }
