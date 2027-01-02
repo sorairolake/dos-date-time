@@ -14,11 +14,8 @@ mod tests {
 
     #[test]
     fn serde() {
-        serde_test::assert_tokens(&Test { time: Time::MIN }, &[Token::U16(u16::MIN)]);
-        serde_test::assert_tokens(
-            &Test { time: Time::MAX },
-            &[Token::U16(0b1011_1111_0111_1101)],
-        );
+        serde_test::assert_tokens(&Time::MIN, &[Token::U16(u16::MIN)]);
+        serde_test::assert_tokens(&Time::MAX, &[Token::U16(0b1011_1111_0111_1101)]);
     }
 
     #[test]
