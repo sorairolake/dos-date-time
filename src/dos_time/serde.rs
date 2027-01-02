@@ -256,7 +256,7 @@ mod tests {
 
     #[test]
     fn deserialize_json_error() {
-        assert_eq!(serde_json::from_str::<Test>(r#"{"time":65535}"#).is_err());
+        assert!(serde_json::from_str::<Test>(r#"{"time":65535}"#).is_err());
     }
 
     #[test]
@@ -281,6 +281,6 @@ mod tests {
 
     #[test]
     fn deserialize_optional_json_error() {
-        assert_eq!(serde_json::from_str::<TestOption>(r#"{"time":65535}"#).is_err());
+        assert!(serde_json::from_str::<TestOption>(r#"{"time":65535}"#).is_err());
     }
 }
