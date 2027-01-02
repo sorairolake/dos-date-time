@@ -90,6 +90,17 @@ mod tests {
             ],
             "invalid value: integer `-32768`, expected u16",
         );
+        serde_test::assert_de_tokens_error::<Test>(
+            &[
+                Token::Struct {
+                    name: "Test",
+                    len: 1,
+                },
+                Token::Str("date"),
+                Token::U16(u16::MAX),
+            ],
+            "invalid value: integer `-32768`, expected u16",
+        );
     }
 
     #[test]
@@ -187,6 +198,18 @@ mod tests {
             ],
             "invalid value: integer `-32768`, expected u16",
         );
+        serde_test::assert_de_tokens_error::<TestOption>(
+            &[
+                Token::Struct {
+                    name: "TestOption",
+                    len: 1,
+                },
+                Token::Str("date"),
+                Token::Some,
+                Token::U16(u16::MAX),
+            ],
+            "invalid value: integer `-32768`, expected u16",
+        );
     }
 
     #[test]
@@ -246,6 +269,16 @@ mod tests {
     }
 
     #[test]
+    fn deserialize_json_error() {
+        assert_eq!(
+            serde_json::from_str::<Test>(r#"{"date":65535}"#).unwrap(),
+            Test {
+                date: Date::MIN
+            }
+        );
+    }
+
+    #[test]
     fn deserialize_optional_json() {
         assert_eq!(
             serde_json::from_str::<TestOption>(r#"{"date":33}"#).unwrap(),
@@ -262,6 +295,16 @@ mod tests {
         assert_eq!(
             serde_json::from_str::<TestOption>(r#"{"date":null}"#).unwrap(),
             TestOption { date: None }
+        );
+    }
+
+    #[test]
+    fn deserialize_optional_json_error() {
+        assert_eq!(
+            serde_json::from_str::<TestOption>(r#"{"date":65535}"#).unwrap(),
+            TestOption {
+                date: Some(Date::MIN)
+            }
         );
     }
 }
